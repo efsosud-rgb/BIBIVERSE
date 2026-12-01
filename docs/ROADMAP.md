@@ -67,9 +67,11 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [ ] Avaliar hospedagem comunitária gratuita apenas como opção; não depender dela.
 
 ### Fase 4 — Mundo, clima e exploração
-- [ ] Integrar ciclo climático ao relógio do mundo, efeitos visuais/sonoros e impactos de chuva, tempestade, neblina e calor.
+- [x] Integrar ciclo climático à partida: transições automáticas, partículas de chuva, neblina, iluminação variável, HUD, penalidade de movimento em tempestade e persistência no save (validação CI pendente nesta revisão).
+- [ ] Expandir efeitos climáticos com áudio, trovões, relâmpagos, poças e impacto da temperatura na sobrevivência.
 - [ ] Gerar e renderizar o Vulcão Rubro; implementar lava, avisos e ciclo seguro de erupção.
-- [ ] Implementar animais com IA simples, habitats, alimentação, reprodução e interações seguras.
+- [x] Colocar seis espécies de fauna provisória no mundo, com movimento errante, surgimento determinístico e limite de população.
+- [ ] Implementar habitats por bioma, alimentação, reprodução, animações e interações seguras.
 - [ ] Expandir construção com peças estruturais, portas, decoração e ferramentas de construção.
 - [ ] Integrar ferramentas com durabilidade, eficiência e progressão por materiais.
 - [ ] Criar sistema de roupas cosméticas equipáveis e persistidas para BiBi.
