@@ -11,8 +11,15 @@ func _ready() -> void:
 	var player = PlayerController.new()
 	player.name = "Player"
 	player.position = Vector3(8.0, 12.0, 8.0)
+	player.block_interaction_requested.connect(_on_block_interaction_requested.bind(world))
 	add_child(player)
 	_create_mobile_controls()
+
+func _on_block_interaction_requested(world_position: Vector3i, place_block: bool, world: VoxelWorld) -> void:
+	if place_block:
+		world.set_block(world_position, VoxelChunk.BlockId.STONE)
+	else:
+		world.set_block(world_position, VoxelChunk.BlockId.AIR)
 
 func _setup_environment() -> void:
 	var sun := DirectionalLight3D.new()
@@ -43,6 +50,8 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "▼", "move_back", Vector2(88, -52))
 	_add_touch_button(panel, "PULAR", "jump", Vector2(-132, -112), true)
 	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
+	_add_touch_button(panel, "QUEBRAR", "break_block", Vector2(-132, -268), true)
+	_add_touch_button(panel, "COLOCAR", "place_block", Vector2(-132, -346), true)
 
 func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> void:
 	var button := Button.new()
