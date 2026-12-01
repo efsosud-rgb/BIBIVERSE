@@ -52,10 +52,11 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 ### Fase 2 — Jogabilidade e modos
 - [x] Inventário inicial, coleta de blocos, pilhas de até 99 e consumo ao construir em Survival.
 - [x] Creative: voo vertical por controle de subida/descida (inventário visual completo ainda pendente).
-- [ ] Survival: vida/fome, dano de fome e API de dano implementados; fontes de dano, cura por itens, crafting e progressão pendentes.
+- [x] Survival: vida/fome, dano por inanição, crafting inicial de cataplasma e ração, consumo de itens e persistência do inventário.
+- [ ] Survival: fontes de dano no mundo, recursos naturais para coleta de ingredientes, crafting expandido, progressão e respawn.
 - [x] Salvamento/carregamento local versionado de mundo, inventário, modo e atributos de vida/fome em JSON v1.
 - [ ] Migração entre versões de save e recuperação de arquivos corrompidos.
-- [x] Testes headless de inventário, regras de modo e persistência no CI.
+- [x] Testes headless de inventário, regras de modo, crafting, consumo de itens e persistência no CI.
 
 ### Fase 3 — Multiplayer antecipado
 - [ ] Camada de transporte e protocolo com versão.
