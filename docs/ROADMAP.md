@@ -32,7 +32,7 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Terreno procedural inicial com colisão.
 - [x] Movimento básico e controles touch iniciais.
 - [x] Alternância entre primeira e terceira pessoa (implementação inicial; falta teste em runtime).
-- [ ] Definir formato versionado de mundo, blocos e chunks.
+- [x] Definir formato versionado de mundo, blocos e chunks (JSON v1, validação antes da carga).
 - [x] Criar estrutura de dados voxel por chunk (16³), IDs iniciais e conversão robusta de coordenadas, com testes headless no CI.
 - [x] Integrar os dados dos chunks à geração de malha por faces expostas e colisão estática por chunk, com testes headless de integração.
 - [x] Implementar raycast para seleção de blocos e ações de quebrar/posicionar (primeira versão; aguarda CI).
@@ -43,8 +43,8 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Estrutura de dados por chunk e IDs básicos integrada ao terreno renderizado.
 - [x] Geração de malha por faces expostas e colisão estática por chunk.
 - [x] Raycast de seleção, quebrar e posicionar blocos (primeira versão; CI aprovado).
-- [ ] Catálogo extensível de blocos, propriedades e regras de colocação.
-- [ ] Hotbar, seleção de bloco e feedback visual de interface.
+- [x] Catálogo inicial centralizado de blocos e regras básicas de colocação.
+- [x] Hotbar de três blocos com seleção por teclado e interface touch.
 - [x] Reconstrução apenas dos chunks afetados, incluindo vizinhos nas bordas.
 - [x] Testes headless de coordenadas, limites, colisão, reconstrução e atualização de chunk vizinho; testes visuais de faces ainda pendentes.
 
@@ -52,7 +52,8 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [ ] Inventário, coleta e itens empilháveis.
 - [ ] Creative: voo, inventário ilimitado e construção sem custo.
 - [ ] Survival: vida, dano, coleta, crafting e progressão inicial.
-- [ ] Salvamento/carregamento e migração de versão.
+- [x] Salvamento/carregamento local de mundo em JSON versionado (v1).
+- [ ] Migração entre versões de save e recuperação de arquivos corrompidos.
 - [ ] Testes de regras dos modos, persistência e recuperação de save.
 
 ### Fase 3 — Multiplayer antecipado
