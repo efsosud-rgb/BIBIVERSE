@@ -3,8 +3,13 @@ extends Node3D
 const VoxelWorld = preload("res://scripts/voxel_world.gd")
 const PlayerController = preload("res://scripts/player_controller.gd")
 const BlockCatalog = preload("res://scripts/block_catalog.gd")
+const PlayerInventory = preload("res://scripts/player_inventory.gd")
+const GameRules = preload("res://scripts/game_rules.gd")
+const SAVE_PATH := "user://worlds/slot_1.json"
 
 var world: VoxelWorld
+var inventory = PlayerInventory.new()
+var game_rules = GameRules.new()
 var selected_block_id := VoxelChunk.BlockId.STONE
 var hotbar_buttons: Array[Button] = []
 var status_label: Label
@@ -19,9 +24,11 @@ func _ready() -> void:
 	player.position = Vector3(8.0, 12.0, 8.0)
 	player.block_interaction_requested.connect(_on_block_interaction_requested.bind(world))
 	player.hotbar_slot_requested.connect(_select_hotbar_slot)
+	player.game_mode_toggle_requested.connect(_toggle_game_mode)
 	add_child(player)
 	_create_mobile_controls()
 	_select_hotbar_slot(2)
+	_update_hud()
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("save_world"):
@@ -31,28 +38,71 @@ func _process(_delta: float) -> void:
 
 func _on_block_interaction_requested(world_position: Vector3i, place_block: bool, target_world: VoxelWorld) -> void:
 	if place_block:
-		if BlockCatalog.is_placeable(selected_block_id):
-			target_world.set_block(world_position, selected_block_id)
+		if not BlockCatalog.is_placeable(selected_block_id):
+			return
+		if not game_rules.is_creative() and inventory.count(selected_block_id) < 1:
+			_set_status("Sem " + BlockCatalog.display_name(selected_block_id).to_lower() + " no inventário")
+			return
+		if target_world.set_block(world_position, selected_block_id):
+			if not game_rules.is_creative():
+				inventory.remove_block(selected_block_id)
+			_update_hud()
 	else:
-		target_world.set_block(world_position, VoxelChunk.BlockId.AIR)
+		var removed_block_id := target_world.get_block(world_position)
+		if removed_block_id == VoxelChunk.BlockId.AIR:
+			return
+		if not game_rules.is_creative() and not inventory.can_add_block(removed_block_id):
+			_set_status("Pilha cheia")
+			return
+		if target_world.set_block(world_position, VoxelChunk.BlockId.AIR):
+			if not game_rules.is_creative():
+				inventory.add_block(removed_block_id)
+			_update_hud()
 
 func _select_hotbar_slot(slot_index: int) -> void:
 	var block_ids := BlockCatalog.hotbar_block_ids()
 	if slot_index < 0 or slot_index >= block_ids.size():
 		return
 	selected_block_id = block_ids[slot_index]
-	for index in range(hotbar_buttons.size()):
-		var button := hotbar_buttons[index]
-		button.text = ("▶ " if index == slot_index else "") + BlockCatalog.display_name(block_ids[index])
-		button.modulate = Color(1.0, 0.9, 0.55, 1.0) if index == slot_index else Color(1, 1, 1, 0.82)
+	_update_hud()
+
+func _toggle_game_mode() -> void:
+	game_rules.toggle_mode()
+	_update_hud()
+
+func _game_metadata() -> Dictionary:
+	return {
+		"inventory": inventory.serialize(),
+		"mode": game_rules.mode
+	}
 
 func _save_world() -> void:
-	var saved := world.save_world()
-	_set_status("Mundo salvo" if saved else "Falha ao salvar")
+	var saved := world.save_world(SAVE_PATH, _game_metadata())
+	_set_status("Mundo e inventário salvos" if saved else "Falha ao salvar")
 
 func _load_world() -> void:
-	var loaded := world.load_world()
-	_set_status("Mundo carregado" if loaded else "Save não encontrado ou inválido")
+	if not world.load_world(SAVE_PATH):
+		_set_status("Save não encontrado ou inválido")
+		return
+	var metadata := world.last_loaded_metadata
+	if not inventory.load_data(metadata.get("inventory", {})):
+		_set_status("Mundo carregado; inventário do save inválido")
+		return
+	if not game_rules.set_mode(int(metadata.get("mode", -1))):
+		_set_status("Mundo carregado; modo do save inválido")
+		return
+	_update_hud()
+
+func _update_hud() -> void:
+	var block_ids := BlockCatalog.hotbar_block_ids()
+	for index in range(hotbar_buttons.size()):
+		var block_id: int = block_ids[index]
+		var amount := "∞" if game_rules.is_creative() else str(inventory.count(block_id))
+		var selected_prefix := "▶ " if block_id == selected_block_id else ""
+		hotbar_buttons[index].text = selected_prefix + BlockCatalog.display_name(block_id) + "\n" + amount
+		hotbar_buttons[index].modulate = Color(1.0, 0.9, 0.55, 1.0) if block_id == selected_block_id else Color(1, 1, 1, 0.82)
+	if status_label:
+		status_label.text = "Modo: " + game_rules.display_name() + "  |  BiBi"
 
 func _set_status(message: String) -> void:
 	if status_label:
@@ -89,6 +139,7 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
 	_add_touch_button(panel, "QUEBRAR", "break_block", Vector2(-132, -268), true)
 	_add_touch_button(panel, "COLOCAR", "place_block", Vector2(-132, -346), true)
+	_add_touch_button(panel, "MODO", "toggle_game_mode", Vector2(-132, -424), true)
 	_create_hotbar(panel)
 	_create_save_controls(panel)
 
