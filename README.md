@@ -14,7 +14,11 @@ O projeto utiliza exclusivamente ferramentas e recursos gratuitos. Não utiliza 
 - **Tecnologia:** Godot 4, GDScript e Blender.
 - **Renderização:** Compatibility como base mobile, com qualidade escalável.
 
-## Personagem principal\n\nBiBi é a protagonista jogável: uma pequena aventureira curiosa, corajosa e criativa. Sua direção de personagem, equipamento, animações e critérios de integração estão documentados em [docs/CHARACTER_BIBI.md](docs/CHARACTER_BIBI.md).\n\n## Estado atual
+## Personagem principal
+
+BiBi é a protagonista jogável: uma pequena aventureira curiosa, corajosa e criativa. Sua direção de personagem, equipamento, animações e critérios de integração estão documentados em [docs/CHARACTER_BIBI.md](docs/CHARACTER_BIBI.md).
+
+## Estado atual
 A fundação técnica no branch de desenvolvimento inclui:
 - Projeto Godot 4 com renderizador Compatibility.
 - Terreno voxel procedural inicial de 24 × 24 colunas.
