@@ -24,12 +24,13 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Terreno voxel procedural inicial de 24 × 24 colunas.
 - Terreno armazenado em quatro chunks 16³, com malha de faces expostas e colisão por chunk.
 - Leitura e edição de blocos, reconstrução de malha e atualização do chunk vizinho nas bordas.
+- Catálogo inicial de blocos e hotbar selecionável com teclado e interface.
 - Raycast de seleção, marcador visual e ações iniciais de quebrar/colocar blocos.
-- Controlador com movimento, salto e alternância de câmera.
-- Controles touch iniciais para movimentação, pulo, câmera, quebrar e colocar.
-- CI headless Godot 4.7.2: importação, 13 testes de chunk, 15 testes de integração do mundo e smoke test aprovados na execução #16.
+- Salvamento/carregamento local em JSON versionado, com validação antes de substituir o mundo.
+- Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
+- Workflow CI atualizado para testar catálogo, edição, colisão e ciclo de persistência.
 
-**Ainda não é uma versão jogável completa.** Persistência/salvamento, inventário, crafting, regras completas Survival/Creative, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
+**Ainda não é uma versão jogável completa.** Inventário com coleta/empilhamento, crafting, regras completas Survival/Creative, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
@@ -42,9 +43,11 @@ A fundação técnica no branch de desenvolvimento inclui:
 - **Espaço:** pular.
 - **V:** alternar câmera.
 - **Q:** quebrar bloco apontado.
-- **E:** colocar bloco de pedra na face apontada.
+- **E:** colocar o bloco selecionado na hotbar.
+- **1 / 2 / 3:** selecionar grama, terra ou pedra.
+- **F5 / F9:** salvar / carregar o mundo local.
 - **Botão direito + movimento do mouse:** olhar ao redor.
-- **Tela touch:** controles direcionais, pulo, câmera, quebrar e colocar.
+- **Tela touch:** controles direcionais, pulo, câmera, quebrar, colocar, hotbar e botões de salvar/carregar.
 
 ## Roadmap e validação
 Consulte [docs/ROADMAP.md](docs/ROADMAP.md). Cada fase deve registrar implementação, testes executados, evidências e pendências. Não declarar builds ou testes Android sem execução real.
