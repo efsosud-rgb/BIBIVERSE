@@ -22,6 +22,7 @@ var selected_block_position := Vector3i.ZERO
 var has_block_target := false
 var third_person := false
 var creative_mode := false
+var weather_multiplier := 1.0
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -51,6 +52,9 @@ func _ready() -> void:
 	camera.add_child(block_raycast)
 	_create_selection_marker()
 
+func set_weather_multiplier(multiplier: float) -> void:
+	weather_multiplier = clampf(multiplier, 0.5, 1.5)
+
 func set_creative_mode(enabled: bool) -> void:
 	creative_mode = enabled
 	if creative_mode:
@@ -68,8 +72,8 @@ func _physics_process(delta: float) -> void:
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_vector.x, 0, input_vector.y)).normalized()
 	if direction.length_squared() > 0.001:
-		velocity.x = direction.x * MOVE_SPEED
-		velocity.z = direction.z * MOVE_SPEED
+		velocity.x = direction.x * MOVE_SPEED * weather_multiplier
+		velocity.z = direction.z * MOVE_SPEED * weather_multiplier
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, MOVE_SPEED)
 		velocity.z = move_toward(velocity.z, 0.0, MOVE_SPEED)
