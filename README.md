@@ -27,10 +27,12 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Catálogo inicial de blocos e hotbar selecionável com teclado e interface.
 - Raycast de seleção, marcador visual e ações iniciais de quebrar/colocar blocos.
 - Salvamento/carregamento local em JSON versionado, com validação antes de substituir o mundo.
+- Atributos iniciais de vida e fome, dano por inanição e estado persistido; API de dano preparada para futuras ameaças.
+- Voo vertical no Creative com comandos de subida e descida.
 - Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
 - CI headless Godot 4.7.2: importação e smoke test aprovados; 13 testes de chunks, 8 de catálogo e 26 de integração/persistência, todos sem falhas (execução #46).
 
-**Ainda não é uma versão jogável completa.** Inventário com coleta/empilhamento, crafting, regras completas Survival/Creative, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
+**Ainda não é uma versão jogável completa.** Crafting, fontes de dano e cura, progressão, inventário visual completo, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
@@ -40,7 +42,8 @@ A fundação técnica no branch de desenvolvimento inclui:
 
 ### Controles provisórios
 - **WASD:** movimentação no desktop.
-- **Espaço:** pular.
+- **Espaço:** pular no Survival; subir no Creative.
+- **Shift:** descer no Creative.
 - **V:** alternar câmera.
 - **Q:** quebrar bloco apontado.
 - **E:** colocar o bloco selecionado na hotbar.
