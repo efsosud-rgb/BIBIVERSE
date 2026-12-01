@@ -33,3 +33,5 @@ hotbar_slot_3={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":
 save_world={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194438)]}
 load_world={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194442)]}
 toggle_game_mode={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":77)]}
+
+descend={"deadzone":0.2,"events":[Object(InputEventKey,"physical_keycode":4194325)]}
