@@ -4,6 +4,9 @@ class_name VoxelWorld
 const WORLD_SIZE := 24
 const MAX_HEIGHT := 5
 const CHUNK_SIZE := VoxelChunk.CHUNK_SIZE
+const SAVE_FORMAT := "bibiverse_world"
+const SAVE_VERSION := 1
+const MAX_SAVE_BYTES := 2 * 1024 * 1024
 
 var chunks: Dictionary = {}
 var chunk_nodes: Dictionary = {}
@@ -133,12 +136,112 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 	mesh_instance.add_child(body)
 
 func _color_for_block(block_id: int) -> Color:
-	match block_id:
-		VoxelChunk.BlockId.GRASS:
-			return Color(0.25, 0.62, 0.28)
-		VoxelChunk.BlockId.DIRT:
-			return Color(0.42, 0.29, 0.18)
-		VoxelChunk.BlockId.STONE:
-			return Color(0.42, 0.45, 0.48)
-		_:
-			return Color.WHITE
+	return BlockCatalog.color_for(block_id)
+
+func serialize_world() -> Dictionary:
+	var serialized_chunks: Array[Dictionary] = []
+	for coordinate in chunks:
+		var chunk: VoxelChunk = chunks[coordinate]
+		var serialized_blocks: Array[Array] = []
+		for z in range(CHUNK_SIZE):
+			for y in range(CHUNK_SIZE):
+				for x in range(CHUNK_SIZE):
+					var block_id := chunk.get_block(Vector3i(x, y, z))
+					if block_id != VoxelChunk.BlockId.AIR:
+						serialized_blocks.append([x, y, z, block_id])
+		serialized_chunks.append({
+				"coordinate": [coordinate.x, coordinate.y, coordinate.z],
+				"blocks": serialized_blocks
+			})
+	return {
+		"format": SAVE_FORMAT,
+		"version": SAVE_VERSION,
+		"world_size": WORLD_SIZE,
+		"chunk_size": CHUNK_SIZE,
+		"chunks": serialized_chunks
+	}
+
+func load_world_data(data: Dictionary) -> bool:
+	if data.get("format", "") != SAVE_FORMAT:
+		return false
+	if int(data.get("version", -1)) != SAVE_VERSION:
+		return false
+	if int(data.get("world_size", -1)) != WORLD_SIZE:
+		return false
+	if int(data.get("chunk_size", -1)) != CHUNK_SIZE:
+		return false
+	var serialized_chunks: Variant = data.get("chunks", null)
+	if not serialized_chunks is Array or serialized_chunks.size() != chunks.size():
+		return false
+
+	var staged_chunks: Dictionary = {}
+	for existing_coordinate in chunks:
+		staged_chunks[existing_coordinate] = VoxelChunk.new(existing_coordinate)
+	var seen_chunks: Dictionary = {}
+	for chunk_data in serialized_chunks:
+		if not chunk_data is Dictionary:
+			return false
+		var coordinate_data: Variant = chunk_data.get("coordinate", null)
+		var blocks_data: Variant = chunk_data.get("blocks", null)
+		if not coordinate_data is Array or coordinate_data.size() != 3:
+			return false
+		if not blocks_data is Array:
+			return false
+		var coordinate := Vector3i(int(coordinate_data[0]), int(coordinate_data[1]), int(coordinate_data[2]))
+		if not staged_chunks.has(coordinate) or seen_chunks.has(coordinate):
+			return false
+		seen_chunks[coordinate] = true
+		var seen_blocks: Dictionary = {}
+		var staged_chunk: VoxelChunk = staged_chunks[coordinate]
+		for block_data in blocks_data:
+			if not block_data is Array or block_data.size() != 4:
+				return false
+			var local_position := Vector3i(int(block_data[0]), int(block_data[1]), int(block_data[2]))
+			var block_id := int(block_data[3])
+			if local_position.x < 0 or local_position.x >= CHUNK_SIZE:
+				return false
+			if local_position.y < 0 or local_position.y >= CHUNK_SIZE:
+				return false
+			if local_position.z < 0 or local_position.z >= CHUNK_SIZE:
+				return false
+			if not BlockCatalog.is_known(block_id) or block_id == VoxelChunk.BlockId.AIR:
+				return false
+			if seen_blocks.has(local_position):
+				return false
+			seen_blocks[local_position] = true
+			staged_chunk.set_block(local_position, block_id)
+
+	if seen_chunks.size() != chunks.size():
+		return false
+	chunks = staged_chunks
+	_rebuild_all_chunk_meshes()
+	return true
+
+func save_world(path: String = "user://worlds/slot_1.json") -> bool:
+	var directory := ProjectSettings.globalize_path(path.get_base_dir())
+	var directory_error := DirAccess.make_dir_recursive_absolute(directory)
+	if directory_error != OK:
+		return false
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(JSON.stringify(serialize_world()))
+	var write_error := file.get_error()
+	file.close()
+	return write_error == OK
+
+func load_world(path: String = "user://worlds/slot_1.json") -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return false
+	if file.get_length() > MAX_SAVE_BYTES:
+		file.close()
+		return false
+	var source := file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(source)
+	if not parsed is Dictionary:
+		return false
+	return load_world_data(parsed)
