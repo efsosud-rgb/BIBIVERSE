@@ -43,6 +43,12 @@ jobs:
       - name: Run block catalog tests
         run: godot --headless --path . --script res://tests/test_block_catalog.gd
 
+      - name: Run player inventory tests
+        run: godot --headless --path . --script res://tests/test_player_inventory.gd
+
+      - name: Run game mode rules tests
+        run: godot --headless --path . --script res://tests/test_game_rules.gd
+
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
 
