@@ -42,6 +42,7 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "▲", "move_forward", Vector2(88, -172))
 	_add_touch_button(panel, "▼", "move_back", Vector2(88, -52))
 	_add_touch_button(panel, "PULAR", "jump", Vector2(-132, -112), true)
+	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
 
 func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> void:
 	var button := Button.new()
