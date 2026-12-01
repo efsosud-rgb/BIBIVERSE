@@ -30,6 +30,8 @@ static func can_craft(recipe_id: String, inventory: PlayerInventory) -> bool:
 	if not RECIPES.has(recipe_id):
 		return false
 	var definition: Dictionary = RECIPES[recipe_id]
+	if not inventory.can_add_item(recipe_id, int(definition.output)):
+		return false
 	for block_id in definition.inputs:
 		if inventory.count(int(block_id)) < int(definition.inputs[block_id]):
 			return false
