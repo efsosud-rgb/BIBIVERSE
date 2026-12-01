@@ -20,6 +20,6 @@ func _ready() -> void:
 		var point: Vector2 = spawn_points[index]
 		var actor = Actor.new()
 		actor.name = SPAWN_SPECIES[index].capitalize()
-		var height := terrain.get_surface_height(floori(point.x), floori(point.y))
+		var height := terrain.call("get_surface_height", floori(point.x), floori(point.y))
 		actor.configure(SPAWN_SPECIES[index], terrain, Vector3(point.x, float(height) + 0.05, point.y), 8100 + index * 97)
 		add_child(actor)
