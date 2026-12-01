@@ -5,11 +5,14 @@ const PlayerController = preload("res://scripts/player_controller.gd")
 const BlockCatalog = preload("res://scripts/block_catalog.gd")
 const PlayerInventory = preload("res://scripts/player_inventory.gd")
 const GameRules = preload("res://scripts/game_rules.gd")
+const PlayerVitals = preload("res://scripts/player_vitals.gd")
 const SAVE_PATH := "user://worlds/slot_1.json"
 
 var world: VoxelWorld
 var inventory = PlayerInventory.new()
 var game_rules = GameRules.new()
+var vitals = PlayerVitals.new()
+var player_controller: PlayerController
 var selected_block_id := VoxelChunk.BlockId.STONE
 var hotbar_buttons: Array[Button] = []
 var status_label: Label
@@ -19,18 +22,23 @@ func _ready() -> void:
 	world = VoxelWorld.new()
 	world.name = "VoxelWorld"
 	add_child(world)
-	var player = PlayerController.new()
+	player_controller = PlayerController.new()
+	var player = player_controller
 	player.name = "Player"
 	player.position = Vector3(8.0, 12.0, 8.0)
 	player.block_interaction_requested.connect(_on_block_interaction_requested.bind(world))
 	player.hotbar_slot_requested.connect(_select_hotbar_slot)
 	player.game_mode_toggle_requested.connect(_toggle_game_mode)
+	player.set_creative_mode(game_rules.is_creative())
 	add_child(player)
 	_create_mobile_controls()
 	_select_hotbar_slot(2)
 	_update_hud()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if not game_rules.is_creative() and vitals.is_alive():
+		vitals.advance_survival(delta)
+		_update_hud()
 	if Input.is_action_just_pressed("save_world"):
 		_save_world()
 	if Input.is_action_just_pressed("load_world"):
@@ -68,12 +76,24 @@ func _select_hotbar_slot(slot_index: int) -> void:
 
 func _toggle_game_mode() -> void:
 	game_rules.toggle_mode()
+	if is_instance_valid(player_controller):
+		player_controller.set_creative_mode(game_rules.is_creative())
+	_update_hud()
+
+func apply_player_damage(amount: int) -> void:
+	if not game_rules.is_creative():
+		vitals.take_damage(amount)
+		_update_hud()
+
+func feed_player(amount: int) -> void:
+	vitals.consume_food(amount)
 	_update_hud()
 
 func _game_metadata() -> Dictionary:
 	return {
 		"inventory": inventory.serialize(),
-		"mode": game_rules.mode
+		"mode": game_rules.mode,
+		"vitals": vitals.serialize()
 	}
 
 func _save_world() -> void:
@@ -86,12 +106,17 @@ func _load_world() -> void:
 		return
 	var metadata := world.last_loaded_metadata
 	var inventory_data: Variant = metadata.get("inventory", {"version": 1, "counts": {}})
-	if not inventory.load_data(inventory_data):
-		_set_status("Mundo carregado; inventário do save inválido")
+	var vitals_data: Variant = metadata.get("vitals", PlayerVitals.new().serialize())
+	var next_inventory = PlayerInventory.new()
+	var next_vitals = PlayerVitals.new()
+	var next_rules = GameRules.new()
+	if not next_inventory.load_data(inventory_data) or not next_vitals.load_data(vitals_data) or not next_rules.set_mode(int(metadata.get("mode", GameRules.Mode.SURVIVAL))):
+		_set_status("Save contém dados inválidos; estado atual preservado")
 		return
-	if not game_rules.set_mode(int(metadata.get("mode", GameRules.Mode.SURVIVAL))):
-		_set_status("Mundo carregado; modo do save inválido")
-		return
+	inventory = next_inventory
+	vitals = next_vitals
+	game_rules = next_rules
+	player_controller.set_creative_mode(game_rules.is_creative())
 	_update_hud()
 
 func _update_hud() -> void:
@@ -103,7 +128,9 @@ func _update_hud() -> void:
 		hotbar_buttons[index].text = selected_prefix + BlockCatalog.display_name(block_id) + "\n" + amount
 		hotbar_buttons[index].modulate = Color(1.0, 0.9, 0.55, 1.0) if block_id == selected_block_id else Color(1, 1, 1, 0.82)
 	if status_label:
-		status_label.text = "Modo: " + game_rules.display_name() + "  |  BiBi"
+		status_label.text = "Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  BiBi" % [vitals.health, vitals.hunger]
+		if not vitals.is_alive():
+			status_label.text += "  |  SEM VIDA"
 
 func _set_status(message: String) -> void:
 	if status_label:
@@ -136,7 +163,8 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "▶", "move_right", Vector2(148, -112))
 	_add_touch_button(panel, "▲", "move_forward", Vector2(88, -172))
 	_add_touch_button(panel, "▼", "move_back", Vector2(88, -52))
-	_add_touch_button(panel, "PULAR", "jump", Vector2(-132, -112), true)
+	_add_touch_button(panel, "SUBIR / PULAR", "jump", Vector2(-132, -112), true)
+	_add_touch_button(panel, "DESCER", "descend", Vector2(-132, -496), true)
 	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
 	_add_touch_button(panel, "QUEBRAR", "break_block", Vector2(-132, -268), true)
 	_add_touch_button(panel, "COLOCAR", "place_block", Vector2(-132, -346), true)
