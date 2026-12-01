@@ -40,11 +40,12 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [ ] Concept art, modelo 3D e animações iniciais da BiBi.
 
 ### Fase 1 — Loop principal de construção
-- [x] Estrutura de dados por chunk e IDs básicos (fundação isolada; ainda não conectada ao terreno renderizado).
-- [ ] Catálogo extensível de blocos, dados por chunk integrados ao mundo e geração de malha.
-- [x] Raycast de seleção, quebrar e posicionar blocos (primeira versão; aguarda CI).
-- [ ] Hotbar, seleção de bloco e feedback visual.
-- [ ] Malha por faces visíveis e atualização apenas dos chunks afetados.
+- [x] Estrutura de dados por chunk e IDs básicos integrada ao terreno renderizado.
+- [x] Geração de malha por faces expostas e colisão estática por chunk.
+- [x] Raycast de seleção, quebrar e posicionar blocos (primeira versão; CI aprovado).
+- [ ] Catálogo extensível de blocos, propriedades e regras de colocação.
+- [ ] Hotbar, seleção de bloco e feedback visual de interface.
+- [x] Reconstrução apenas dos chunks afetados, incluindo vizinhos nas bordas.
 - [x] Testes headless de coordenadas, limites, colisão, reconstrução e atualização de chunk vizinho; testes visuais de faces ainda pendentes.
 
 ### Fase 2 — Jogabilidade e modos
