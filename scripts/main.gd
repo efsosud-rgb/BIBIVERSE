@@ -7,12 +7,19 @@ const PlayerInventory = preload("res://scripts/player_inventory.gd")
 const GameRules = preload("res://scripts/game_rules.gd")
 const PlayerVitals = preload("res://scripts/player_vitals.gd")
 const CraftingSystem = preload("res://scripts/crafting_system.gd")
+const ClimateSystem = preload("res://scripts/climate_system.gd")
+const WildlifeManager = preload("res://scripts/wildlife_manager.gd")
 const SAVE_PATH := "user://worlds/slot_1.json"
 
 var world: VoxelWorld
 var inventory = PlayerInventory.new()
 var game_rules = GameRules.new()
 var vitals = PlayerVitals.new()
+var climate = ClimateSystem.new()
+var wildlife: WildlifeManager
+var sun_light: DirectionalLight3D
+var world_environment: WorldEnvironment
+var rain_particles: CPUParticles3D
 var player_controller: PlayerController
 var selected_block_id := VoxelChunk.BlockId.STONE
 var hotbar_buttons: Array[Button] = []
@@ -23,6 +30,10 @@ func _ready() -> void:
 	world = VoxelWorld.new()
 	world.name = "VoxelWorld"
 	add_child(world)
+	wildlife = WildlifeManager.new()
+	wildlife.name = "Wildlife"
+	wildlife.configure(world)
+	add_child(wildlife)
 	player_controller = PlayerController.new()
 	var player = player_controller
 	player.name = "Player"
@@ -37,6 +48,10 @@ func _ready() -> void:
 	_update_hud()
 
 func _process(delta: float) -> void:
+	climate.advance(delta)
+	_apply_weather_visuals()
+	if is_instance_valid(rain_particles) and is_instance_valid(player_controller):
+		rain_particles.global_position = player_controller.global_position + Vector3(0.0, 8.0, 0.0)
 	if not game_rules.is_creative() and vitals.is_alive():
 		vitals.advance_survival(delta)
 		_update_hud()
@@ -127,7 +142,8 @@ func _game_metadata() -> Dictionary:
 	return {
 		"inventory": inventory.serialize(),
 		"mode": game_rules.mode,
-		"vitals": vitals.serialize()
+		"vitals": vitals.serialize(),
+		"climate": climate.serialize()
 	}
 
 func _save_world() -> void:
@@ -143,13 +159,17 @@ func _load_world() -> void:
 	var vitals_data: Variant = metadata.get("vitals", PlayerVitals.new().serialize())
 	var next_inventory = PlayerInventory.new()
 	var next_vitals = PlayerVitals.new()
+	var climate_data: Variant = metadata.get("climate", ClimateSystem.new().serialize())
+	var next_climate = ClimateSystem.new()
 	var next_rules = GameRules.new()
-	if not next_inventory.load_data(inventory_data) or not next_vitals.load_data(vitals_data) or not next_rules.set_mode(int(metadata.get("mode", GameRules.Mode.SURVIVAL))):
+	if not next_inventory.load_data(inventory_data) or not next_vitals.load_data(vitals_data) or not next_climate.load_data(climate_data) or not next_rules.set_mode(int(metadata.get("mode", GameRules.Mode.SURVIVAL))):
 		_set_status("Save contém dados inválidos; estado atual preservado")
 		return
 	inventory = next_inventory
 	vitals = next_vitals
 	game_rules = next_rules
+	climate = next_climate
+	_apply_weather_visuals()
 	player_controller.set_creative_mode(game_rules.is_creative())
 	_update_hud()
 
@@ -162,7 +182,7 @@ func _update_hud() -> void:
 		hotbar_buttons[index].text = selected_prefix + BlockCatalog.display_name(block_id) + "\n" + amount
 		hotbar_buttons[index].modulate = Color(1.0, 0.9, 0.55, 1.0) if block_id == selected_block_id else Color(1, 1, 1, 0.82)
 	if status_label:
-		status_label.text = "Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  Cataplasma: %d  |  Ração: %d" % [vitals.health, vitals.hunger, inventory.item_count("healing_poultice"), inventory.item_count("trail_ration")]
+		status_label.text = "Clima: " + climate.display_name() + "  |  Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  Cataplasma: %d  |  Ração: %d" % [vitals.health, vitals.hunger, inventory.item_count("healing_poultice"), inventory.item_count("trail_ration")]
 		if not vitals.is_alive():
 			status_label.text += "  |  SEM VIDA"
 
@@ -171,11 +191,11 @@ func _set_status(message: String) -> void:
 		status_label.text = message
 
 func _setup_environment() -> void:
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-55.0, -30.0, 0.0)
-	sun.light_energy = 1.15
-	add_child(sun)
-	var world_environment := WorldEnvironment.new()
+	sun_light = DirectionalLight3D.new()
+	sun_light.rotation_degrees = Vector3(-55.0, -30.0, 0.0)
+	sun_light.light_energy = 1.15
+	add_child(sun_light)
+	world_environment = WorldEnvironment.new()
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = Sky.new()
@@ -184,6 +204,58 @@ func _setup_environment() -> void:
 	environment.ambient_light_energy = 0.7
 	world_environment.environment = environment
 	add_child(world_environment)
+	_create_rain_effect()
+	_apply_weather_visuals()
+
+func _create_rain_effect() -> void:
+	rain_particles = CPUParticles3D.new()
+	rain_particles.name = "RainParticles"
+	rain_particles.amount = 180
+	rain_particles.lifetime = 1.2
+	rain_particles.emitting = false
+	rain_particles.position = Vector3(0.0, 8.0, 0.0)
+	rain_particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	rain_particles.emission_box_extents = Vector3(12.0, 1.0, 12.0)
+	rain_particles.direction = Vector3(0.0, -1.0, 0.0)
+	rain_particles.spread = 4.0
+	rain_particles.gravity = Vector3(0.0, -18.0, 0.0)
+	rain_particles.initial_velocity_min = 13.0
+	rain_particles.initial_velocity_max = 17.0
+	var drop := BoxMesh.new()
+	drop.size = Vector3(0.025, 0.22, 0.025)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.55, 0.72, 0.9, 0.72)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	drop.material = material
+	rain_particles.mesh = drop
+	add_child(rain_particles)
+
+func _apply_weather_visuals() -> void:
+	if not is_instance_valid(world_environment) or not is_instance_valid(sun_light):
+		return
+	var environment := world_environment.environment
+	var weather := climate.weather
+	rain_particles.emitting = weather == ClimateSystem.Weather.RAIN or weather == ClimateSystem.Weather.STORM
+	environment.fog_enabled = weather == ClimateSystem.Weather.FOG
+	environment.fog_density = 0.035 if weather == ClimateSystem.Weather.FOG else 0.0
+	match weather:
+		ClimateSystem.Weather.CLEAR:
+			sun_light.light_energy = 1.15
+			environment.ambient_light_energy = 0.7
+		ClimateSystem.Weather.RAIN:
+			sun_light.light_energy = 0.72
+			environment.ambient_light_energy = 0.55
+		ClimateSystem.Weather.STORM:
+			sun_light.light_energy = 0.42
+			environment.ambient_light_energy = 0.38
+		ClimateSystem.Weather.FOG:
+			sun_light.light_energy = 0.62
+			environment.ambient_light_energy = 0.58
+		ClimateSystem.Weather.HEATWAVE:
+			sun_light.light_energy = 1.4
+			environment.ambient_light_energy = 0.85
+	if is_instance_valid(player_controller):
+		player_controller.set_weather_multiplier(climate.movement_multiplier())
 
 func _create_mobile_controls() -> void:
 	var layer := CanvasLayer.new()
