@@ -35,9 +35,10 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Clima integrado à partida: transições automáticas, chuva com partículas, neblina ambiental, variação de iluminação, indicação no HUD, penalidade de movimento em tempestade e persistência no save.
 - Fauna inicial presente no mundo: seis animais voxelizados simples com movimento errante e pontos de surgimento determinísticos, limitados a 24 entidades por plano de spawn.
 - Catálogo de conteúdo inicial: seis espécies de animais, ferramentas, roupas equipáveis, peças de construção, recompensas, tesouros por raridade e definição do Vulcão Rubro.
+- Primeira região explorável do Vulcão Rubro: encostas de basalto e cinza, cratera com lava, passagem de caverna e cristais rubros; contato com lava causa dano periódico no Survival.
 - Testes headless para clima, catálogo e plano determinístico de fauna adicionados ao workflow.
 
-**Ainda não é uma versão jogável completa.** A integração climática e a fauna agora possuem uma primeira implementação funcional, mas ainda precisam de validação visual em dispositivo. Os animais usam modelos provisórios simples e movimento errante, sem animações avançadas, reprodução ou interações. Ainda faltam erupções e lava funcionais, ferramentas com durabilidade, roupas equipáveis na BiBi, construção avançada, recompensas acionadas por objetivos e tesouros gerados/exploráveis. Também faltam coleta de recursos naturais, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android.
+**Ainda não é uma versão jogável completa.** A integração climática e a fauna agora possuem uma primeira implementação funcional, mas ainda precisam de validação visual em dispositivo. Os animais usam modelos provisórios simples e movimento errante, sem animações avançadas, reprodução ou interações. Ainda faltam erupções e avisos de atividade vulcânica, ferramentas com durabilidade, roupas equipáveis na BiBi, construção avançada, recompensas acionadas por objetivos e tesouros gerados/exploráveis. Também faltam coleta de recursos naturais, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
