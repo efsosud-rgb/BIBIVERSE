@@ -46,6 +46,9 @@ jobs:
       - name: Run player inventory tests
         run: godot --headless --path . --script res://tests/test_player_inventory.gd
 
+      - name: Run camera mode tests
+        run: godot --headless --path . --script res://tests/test_camera_modes.gd
+
       - name: Run game mode rules tests
         run: godot --headless --path . --script res://tests/test_game_rules.gd
 
