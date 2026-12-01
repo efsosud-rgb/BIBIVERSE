@@ -1,42 +1,45 @@
 # BIBIVERSE
 
-**Um sandbox voxel para Android**, com exploração, construção e sobrevivência, desenvolvido com Godot 4 e ferramentas gratuitas.
+**Sandbox voxel original para Android**, com exploração, construção e sobrevivência.
 
-BIBIVERSE é um projeto independente inspirado no gênero sandbox voxel. Não utiliza código, marcas ou assets proprietários de Minecraft.
+BIBIVERSE busca uma apresentação visual realista dentro da estética voxel, com os modos **Survival** e **Creative**, câmera em **primeira e terceira pessoa** e arquitetura preparada para **multiplayer desde as primeiras fases**.
+
+O projeto utiliza exclusivamente ferramentas e recursos gratuitos. Não utiliza código, marcas ou assets proprietários de Minecraft.
+
+## Escopo do produto
+- **Plataforma:** Android.
+- **Modos:** Survival e Creative.
+- **Câmera:** primeira e terceira pessoa.
+- **Multiplayer:** desenvolvimento antecipado da arquitetura de rede; LAN primeiro, sem serviço pago obrigatório.
+- **Tecnologia:** Godot 4, GDScript e Blender.
+- **Renderização:** Compatibility como base mobile, com qualidade escalável.
 
 ## Estado atual
+A fundação técnica no branch de desenvolvimento inclui:
+- Projeto Godot 4 com renderizador Compatibility.
+- Terreno voxel procedural inicial de 24 × 24 colunas.
+- Malha de faces expostas e colisão estática.
+- Controlador de personagem com movimento e salto.
+- Controles touch iniciais.
+- Implementação inicial de alternância entre câmera em primeira e terceira pessoa, ainda pendente de validação em runtime.
 
-A primeira fundação técnica inclui:
-- Projeto Godot 4 com renderizador Compatibility, ponto de partida para dispositivos móveis.
-- Terreno voxel procedural em uma área inicial de 24 × 24 colunas.
-- Malha construída apenas com faces expostas, com colisão estática.
-- Controlador em primeira pessoa com movimento, salto e rotação de câmera.
-- Botões touch iniciais para movimento e salto.
-- Estrutura para evoluir para os modos Criativo e Sobrevivência.
-
-> Este é um protótipo técnico inicial, não uma versão completa. Chunks, edição de blocos, inventário, salvamento e exportação Android ainda serão implementados.
+**Ainda não é uma versão jogável completa.** Edição de blocos, chunks persistentes, inventário, modos completos, multiplayer funcional e exportação Android continuam pendentes.
 
 ## Executar
-
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
 2. Clone ou baixe este repositório.
-3. No Godot Project Manager, importe o arquivo project.godot.
-4. Execute a cena principal com F6/F5 ou o botão Play.
+3. No Godot Project Manager, importe `project.godot`.
+4. Execute a cena principal.
 
-### Controles atuais
-- **WASD:** movimentação.
+### Controles provisórios
+- **WASD:** movimentação no desktop.
 - **Espaço:** pular.
+- **V:** alternar câmera.
 - **Botão direito + movimento do mouse:** olhar ao redor.
-- **Tela touch:** botões direcionais e botão PULAR.
+- **Tela touch:** controles direcionais, pulo e alternância de câmera.
 
-## Tecnologia
-- Godot Engine 4 / GDScript
-- Renderizador Compatibility
-- Geração procedural de geometria
-- Sem dependências pagas ou serviços online obrigatórios
-
-## Planejamento
-Consulte docs/ROADMAP.md para acompanhar as próximas etapas.
+## Roadmap e validação
+Consulte [docs/ROADMAP.md](docs/ROADMAP.md). Cada fase deve registrar implementação, testes executados, evidências e pendências. Não declarar builds ou testes Android sem execução real.
 
 ## Licença
-MIT. Consulte LICENSE.
+MIT. Consulte [LICENSE](LICENSE).
