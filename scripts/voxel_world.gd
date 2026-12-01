@@ -46,6 +46,51 @@ func _generate_chunks() -> void:
 					for y in range(height):
 						var block_id := VoxelChunk.BlockId.GRASS if y == height - 1 else VoxelChunk.BlockId.DIRT
 						chunk.set_block(Vector3i(local_x, y, local_z), block_id)
+					_generate_volcano_column(chunk, local_x, local_z, world_x, world_z)
+	_generate_volcano_cave()
+	_generate_volcano_crystals()
+
+func _volcano_height(world_x: int, world_z: int) -> int:
+	var distance := Vector2(float(world_x - 20), float(world_z - 20)).length()
+	if distance > 5.2:
+		return 0
+	return clampi(3 + int(round((5.2 - distance) * 1.35)), 3, 10)
+
+func _generate_volcano_column(chunk: VoxelChunk, local_x: int, local_z: int, world_x: int, world_z: int) -> void:
+	var distance := Vector2(float(world_x - 20), float(world_z - 20)).length()
+	var height := _volcano_height(world_x, world_z)
+	if height == 0:
+		return
+	var crater := distance <= 1.45
+	var top_height := 6 if crater else height
+	for y in range(1, top_height):
+		var block_id := 4
+		if y == top_height - 1 and not crater:
+			block_id = 5
+		elif y == 1:
+			block_id = 6 if (world_x + world_z) % 7 == 0 else 4
+		chunk.set_block(Vector3i(local_x, y, local_z), block_id)
+	if crater:
+		chunk.set_block(Vector3i(local_x, 5, local_z), 7)
+
+func _generate_volcano_cave() -> void:
+	for world_x in range(17, 20):
+		for y in range(3, 5):
+			var position := Vector3i(world_x, y, 20)
+			var chunk_coordinate := VoxelChunk.world_to_chunk(position)
+			if chunks.has(chunk_coordinate):
+				var chunk: VoxelChunk = chunks[chunk_coordinate]
+				chunk.set_world_block(position, VoxelChunk.BlockId.AIR)
+
+func _generate_volcano_crystals() -> void:
+	for position in [Vector3i(18, 4, 18), Vector3i(22, 3, 20), Vector3i(20, 4, 22)]:
+		var chunk_coordinate := VoxelChunk.world_to_chunk(position)
+		if chunks.has(chunk_coordinate):
+			var chunk: VoxelChunk = chunks[chunk_coordinate]
+			chunk.set_world_block(position, 8)
+
+func is_lava_at(world_position: Vector3i) -> bool:
+	return get_block(world_position) == 7
 
 func get_surface_height(world_x: int, world_z: int) -> int:
 	for y in range(CHUNK_SIZE - 1, -1, -1):
