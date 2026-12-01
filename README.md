@@ -28,7 +28,7 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Raycast de seleção, marcador visual e ações iniciais de quebrar/colocar blocos.
 - Salvamento/carregamento local em JSON versionado, com validação antes de substituir o mundo.
 - Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
-- Workflow CI atualizado para testar catálogo, edição, colisão e ciclo de persistência.
+- CI headless Godot 4.7.2: importação e smoke test aprovados; 13 testes de chunks, 8 de catálogo e 26 de integração/persistência, todos sem falhas (execução #46).
 
 **Ainda não é uma versão jogável completa.** Inventário com coleta/empilhamento, crafting, regras completas Survival/Creative, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
