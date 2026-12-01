@@ -234,7 +234,7 @@ func _apply_weather_visuals() -> void:
 	if not is_instance_valid(world_environment) or not is_instance_valid(sun_light):
 		return
 	var environment := world_environment.environment
-	var weather := climate.weather
+	var weather: int = climate.weather
 	rain_particles.emitting = weather == ClimateSystem.Weather.RAIN or weather == ClimateSystem.Weather.STORM
 	environment.fog_enabled = weather == ClimateSystem.Weather.FOG
 	environment.fog_density = 0.035 if weather == ClimateSystem.Weather.FOG else 0.0
