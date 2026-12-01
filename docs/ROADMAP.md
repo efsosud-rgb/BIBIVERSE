@@ -35,8 +35,8 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Definir formato versionado de mundo, blocos e chunks (JSON v1, validação antes da carga).
 - [x] Criar estrutura de dados voxel por chunk (16³), IDs iniciais e conversão robusta de coordenadas, com testes headless no CI.
 - [x] Integrar os dados dos chunks à geração de malha por faces expostas e colisão estática por chunk, com testes headless de integração.
-- [x] Implementar raycast para seleção de blocos e ações de quebrar/posicionar (primeira versão; aguarda CI).
-- [ ] Definir interfaces de simulação desacopladas de rede e renderização.
+- [x] Implementar raycast para seleção de blocos e ações de quebrar/posicionar (primeira versão; CI aprovado).
+- [x] Definir formato de persistência local versionado e validação de carga (JSON v1); abstração de simulação/rede ainda pendente.
 - [ ] Concept art, modelo 3D e animações iniciais da BiBi.
 
 ### Fase 1 — Loop principal de construção
@@ -45,6 +45,7 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Raycast de seleção, quebrar e posicionar blocos (primeira versão; CI aprovado).
 - [x] Catálogo inicial centralizado de blocos e regras básicas de colocação.
 - [x] Hotbar de três blocos com seleção por teclado e interface touch.
+- [x] Salvamento/carregamento local JSON v1, roundtrip e rejeição de versão inválida testados no CI.
 - [x] Reconstrução apenas dos chunks afetados, incluindo vizinhos nas bordas.
 - [x] Testes headless de coordenadas, limites, colisão, reconstrução e atualização de chunk vizinho; testes visuais de faces ainda pendentes.
 
