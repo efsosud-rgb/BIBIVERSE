@@ -7,6 +7,7 @@ signal hotbar_slot_requested(slot_index: int)
 signal game_mode_toggle_requested
 
 const MOVE_SPEED := 5.5
+const FLY_SPEED := 5.5
 const JUMP_VELOCITY := 5.0
 const LOOK_SENSITIVITY := 0.003
 const THIRD_PERSON_DISTANCE := 4.5
@@ -20,6 +21,7 @@ var selection_marker: MeshInstance3D
 var selected_block_position := Vector3i.ZERO
 var has_block_target := false
 var third_person := false
+var creative_mode := false
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -49,8 +51,16 @@ func _ready() -> void:
 	camera.add_child(block_raycast)
 	_create_selection_marker()
 
+func set_creative_mode(enabled: bool) -> void:
+	creative_mode = enabled
+	if creative_mode:
+		velocity.y = 0.0
+
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
+	if creative_mode:
+		var vertical_input := float(Input.is_action_pressed("jump")) - float(Input.is_action_pressed("descend"))
+		velocity.y = vertical_input * FLY_SPEED
+	elif not is_on_floor():
 		velocity.y -= gravity * delta
 	elif Input.is_action_just_pressed("jump"):
 		velocity.y = JUMP_VELOCITY
