@@ -22,12 +22,14 @@ BiBi é a protagonista jogável: uma pequena aventureira curiosa, corajosa e cri
 A fundação técnica no branch de desenvolvimento inclui:
 - Projeto Godot 4 com renderizador Compatibility.
 - Terreno voxel procedural inicial de 24 × 24 colunas.
-- Malha de faces expostas e colisão estática.
-- Controlador de personagem com movimento e salto.
-- Controles touch iniciais.
-- Implementação inicial de alternância entre câmera em primeira e terceira pessoa, ainda pendente de validação em runtime.
+- Terreno armazenado em quatro chunks 16³, com malha de faces expostas e colisão por chunk.
+- Leitura e edição de blocos, reconstrução de malha e atualização do chunk vizinho nas bordas.
+- Raycast de seleção, marcador visual e ações iniciais de quebrar/colocar blocos.
+- Controlador com movimento, salto e alternância de câmera.
+- Controles touch iniciais para movimentação, pulo, câmera, quebrar e colocar.
+- CI headless Godot 4.7.2: importação, 13 testes de chunk, 15 testes de integração do mundo e smoke test aprovados na execução #16.
 
-**Ainda não é uma versão jogável completa.** Edição de blocos, chunks persistentes, inventário, modos completos, multiplayer funcional e exportação Android continuam pendentes.
+**Ainda não é uma versão jogável completa.** Persistência/salvamento, inventário, crafting, regras completas Survival/Creative, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
@@ -39,8 +41,10 @@ A fundação técnica no branch de desenvolvimento inclui:
 - **WASD:** movimentação no desktop.
 - **Espaço:** pular.
 - **V:** alternar câmera.
+- **Q:** quebrar bloco apontado.
+- **E:** colocar bloco de pedra na face apontada.
 - **Botão direito + movimento do mouse:** olhar ao redor.
-- **Tela touch:** controles direcionais, pulo e alternância de câmera.
+- **Tela touch:** controles direcionais, pulo, câmera, quebrar e colocar.
 
 ## Roadmap e validação
 Consulte [docs/ROADMAP.md](docs/ROADMAP.md). Cada fase deve registrar implementação, testes executados, evidências e pendências. Não declarar builds ou testes Android sem execução real.
