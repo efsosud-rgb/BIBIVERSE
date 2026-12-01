@@ -5,7 +5,12 @@ const DEFINITIONS := {
 	0: {"name": "Ar", "color": Color(0.0, 0.0, 0.0, 0.0), "placeable": false},
 	1: {"name": "Grama", "color": Color(0.25, 0.62, 0.28), "placeable": true},
 	2: {"name": "Terra", "color": Color(0.42, 0.29, 0.18), "placeable": true},
-	3: {"name": "Pedra", "color": Color(0.42, 0.45, 0.48), "placeable": true}
+	3: {"name": "Pedra", "color": Color(0.42, 0.45, 0.48), "placeable": true},
+	4: {"name": "Basalto", "color": Color(0.19, 0.21, 0.23), "placeable": true},
+	5: {"name": "Cinza vulcânica", "color": Color(0.48, 0.43, 0.4), "placeable": true},
+	6: {"name": "Obsidiana", "color": Color(0.16, 0.09, 0.22), "placeable": true},
+	7: {"name": "Lava", "color": Color(1.0, 0.24, 0.035), "placeable": false},
+	8: {"name": "Cristal rubro", "color": Color(0.95, 0.12, 0.28), "placeable": true}
 }
 
 static func hotbar_block_ids() -> Array[int]:
