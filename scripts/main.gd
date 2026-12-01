@@ -24,6 +24,7 @@ var player_controller: PlayerController
 var selected_block_id := VoxelChunk.BlockId.STONE
 var hotbar_buttons: Array[Button] = []
 var status_label: Label
+var camera_button: Button
 var lava_damage_elapsed := 0.0
 
 func _ready() -> void:
@@ -196,6 +197,8 @@ func _update_hud() -> void:
 		var selected_prefix := "▶ " if block_id == selected_block_id else ""
 		hotbar_buttons[index].text = selected_prefix + BlockCatalog.display_name(block_id) + "\n" + amount
 		hotbar_buttons[index].modulate = Color(1.0, 0.9, 0.55, 1.0) if block_id == selected_block_id else Color(1, 1, 1, 0.82)
+	if camera_button and is_instance_valid(player_controller):
+		camera_button.text = "CÂMERA: " + ["1ª PESSOA", "3ª ATRÁS", "3ª FRENTE"][player_controller.camera_mode]
 	if status_label:
 		status_label.text = "Clima: " + climate.display_name() + "  |  Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  Cataplasma: %d  |  Ração: %d" % [vitals.health, vitals.hunger, inventory.item_count("healing_poultice"), inventory.item_count("trail_ration")]
 		if not vitals.is_alive():
@@ -286,7 +289,7 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "▼", "move_back", Vector2(88, -52))
 	_add_touch_button(panel, "SUBIR / PULAR", "jump", Vector2(-132, -112), true)
 	_add_touch_button(panel, "DESCER", "descend", Vector2(-132, -496), true)
-	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
+	camera_button = _add_touch_button(panel, "CÂMERA: 1ª PESSOA", "toggle_camera", Vector2(-132, -190), true)
 	_add_touch_button(panel, "QUEBRAR", "break_block", Vector2(-132, -268), true)
 	_add_touch_button(panel, "COLOCAR", "place_block", Vector2(-132, -346), true)
 	_add_touch_button(panel, "MODO", "toggle_game_mode", Vector2(-132, -424), true)
@@ -333,7 +336,7 @@ func _create_save_controls(parent: Control) -> void:
 	parent.add_child(status_label)
 	_create_crafting_controls(parent)
 
-func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> void:
+func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> Button:
 	var button := Button.new()
 	button.text = caption
 	button.custom_minimum_size = Vector2(76, 56) if not right_side else Vector2(104, 64)
@@ -347,6 +350,7 @@ func _add_touch_button(parent: Control, caption: String, action: String, offset:
 	button.button_down.connect(func(): Input.action_press(action))
 	button.button_up.connect(func(): Input.action_release(action))
 	parent.add_child(button)
+	return button
 
 func _create_crafting_controls(parent: Control) -> void:
 	var poultice_button := Button.new()
