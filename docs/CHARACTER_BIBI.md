@@ -10,6 +10,10 @@
 ## Direção de personagem
 BiBi deve ser reconhecível como uma menina pequena de cinco anos, com proporções infantis estilizadas e silhueta legível à distância. A linguagem visual deve combinar com o mundo voxel, mantendo acabamento caprichado e materiais visualmente ricos sem buscar realismo fotográfico na representação infantil.
 
+### Aparência
+- **Cabelo:** castanho. Manter essa característica consistente no concept art, modelo 3D, ícones, animações e materiais promocionais.
+- O tom exato, o comprimento e o penteado serão definidos no concept art, sem alterar a cor-base aprovada.
+
 ### Roupa e equipamento
 - Roupa de exploradora confortável, adequada para correr, pular e escalar.
 - Botas resistentes, mochila pequena e acessórios de exploração.
@@ -26,7 +30,7 @@ BiBi deve ser reconhecível como uma menina pequena de cinco anos, com proporç�
 
 ## Regras de consistência
 - BiBi tem sempre cinco anos; não envelhecer a personagem entre modos ou atualizações.
-- Preservar rosto, proporções, roupa-base e acessórios principais entre modelos, ícones, animações e materiais promocionais.
+- Preservar cabelo castanho, rosto, proporções, roupa-base e acessórios principais entre modelos, ícones, animações e materiais promocionais.
 - A personagem deve continuar legível em terceira pessoa e não pode bloquear a visão em primeira pessoa.
 - Animações e interações devem ser seguras e adequadas à faixa etária.
 - Não reproduzir personagens, roupas, logos ou elementos protegidos de outras franquias.
