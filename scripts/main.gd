@@ -85,10 +85,11 @@ func _load_world() -> void:
 		_set_status("Save não encontrado ou inválido")
 		return
 	var metadata := world.last_loaded_metadata
-	if not inventory.load_data(metadata.get("inventory", {})):
+	var inventory_data: Variant = metadata.get("inventory", {"version": 1, "counts": {}})
+	if not inventory.load_data(inventory_data):
 		_set_status("Mundo carregado; inventário do save inválido")
 		return
-	if not game_rules.set_mode(int(metadata.get("mode", -1))):
+	if not game_rules.set_mode(int(metadata.get("mode", GameRules.Mode.SURVIVAL))):
 		_set_status("Mundo carregado; modo do save inválido")
 		return
 	_update_hud()
