@@ -66,7 +66,16 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [ ] Testes de sincronização, conflito de edição, latência simulada e desconexão.
 - [ ] Avaliar hospedagem comunitária gratuita apenas como opção; não depender dela.
 
-### Fase 4 — Mundo e identidade visual
+### Fase 4 — Mundo, clima e exploração
+- [ ] Integrar ciclo climático ao relógio do mundo, efeitos visuais/sonoros e impactos de chuva, tempestade, neblina e calor.
+- [ ] Gerar e renderizar o Vulcão Rubro; implementar lava, avisos e ciclo seguro de erupção.
+- [ ] Implementar animais com IA simples, habitats, alimentação, reprodução e interações seguras.
+- [ ] Expandir construção com peças estruturais, portas, decoração e ferramentas de construção.
+- [ ] Integrar ferramentas com durabilidade, eficiência e progressão por materiais.
+- [ ] Criar sistema de roupas cosméticas equipáveis e persistidas para BiBi.
+- [ ] Implementar objetivos, recompensas e desbloqueios persistentes.
+- [ ] Gerar tesouros escondidos, mapas, baús e tabelas de saque por raridade.
+- [x] Criar contratos iniciais de clima e catálogo de conteúdo (fauna, ferramentas, roupas, construção, recompensas, tesouros e vulcão), com testes headless.
 - [ ] Geração por seed, biomas e estruturas.
 - [ ] Água, vegetação, cavernas, iluminação e ciclo dia/noite.
 - [ ] Materiais e modelos originais gratuitos; pipeline Blender.
