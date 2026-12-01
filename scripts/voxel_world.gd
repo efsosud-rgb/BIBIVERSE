@@ -10,6 +10,7 @@ const MAX_SAVE_BYTES := 2 * 1024 * 1024
 
 var chunks: Dictionary = {}
 var chunk_nodes: Dictionary = {}
+var last_loaded_metadata: Dictionary = {}
 
 const FACE_DATA := [
 	{"normal": Vector3i(0, 1, 0), "vertices": [Vector3(0,1,0), Vector3(0,1,1), Vector3(1,1,1), Vector3(1,1,0)]},
@@ -138,7 +139,7 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 func _color_for_block(block_id: int) -> Color:
 	return BlockCatalog.color_for(block_id)
 
-func serialize_world() -> Dictionary:
+func serialize_world(metadata: Dictionary = {}) -> Dictionary:
 	var serialized_chunks: Array[Dictionary] = []
 	for coordinate in chunks:
 		var chunk: VoxelChunk = chunks[coordinate]
@@ -158,7 +159,8 @@ func serialize_world() -> Dictionary:
 		"version": SAVE_VERSION,
 		"world_size": WORLD_SIZE,
 		"chunk_size": CHUNK_SIZE,
-		"chunks": serialized_chunks
+		"chunks": serialized_chunks,
+		"metadata": metadata
 	}
 
 func load_world_data(data: Dictionary) -> bool:
@@ -171,7 +173,10 @@ func load_world_data(data: Dictionary) -> bool:
 	if int(data.get("chunk_size", -1)) != CHUNK_SIZE:
 		return false
 	var serialized_chunks: Variant = data.get("chunks", null)
+	var metadata: Variant = data.get("metadata", {})
 	if not serialized_chunks is Array or serialized_chunks.size() != chunks.size():
+		return false
+	if not metadata is Dictionary:
 		return false
 
 	var staged_chunks: Dictionary = {}
@@ -214,10 +219,11 @@ func load_world_data(data: Dictionary) -> bool:
 	if seen_chunks.size() != chunks.size():
 		return false
 	chunks = staged_chunks
+	last_loaded_metadata = metadata.duplicate(true)
 	_rebuild_all_chunk_meshes()
 	return true
 
-func save_world(path: String = "user://worlds/slot_1.json") -> bool:
+func save_world(path: String = "user://worlds/slot_1.json", metadata: Dictionary = {}) -> bool:
 	var directory := ProjectSettings.globalize_path(path.get_base_dir())
 	var directory_error := DirAccess.make_dir_recursive_absolute(directory)
 	if directory_error != OK:
@@ -225,7 +231,7 @@ func save_world(path: String = "user://worlds/slot_1.json") -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(serialize_world()))
+	file.store_string(JSON.stringify(serialize_world(metadata)))
 	var write_error := file.get_error()
 	file.close()
 	return write_error == OK
