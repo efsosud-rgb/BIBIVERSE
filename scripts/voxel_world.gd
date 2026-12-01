@@ -105,6 +105,7 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 		mesh_instance = chunk_nodes[coordinate]
 		var old_body := mesh_instance.get_node_or_null("CollisionBody")
 		if old_body:
+			mesh_instance.remove_child(old_body)
 			old_body.queue_free()
 	else:
 		mesh_instance = MeshInstance3D.new()
