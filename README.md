@@ -31,7 +31,7 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Voo vertical no Creative com comandos de subida e descida.
 - Crafting inicial: cataplasma (3 blocos de grama) para recuperar vida e ração de trilha (2 gramas + 1 terra) para recuperar fome; itens empilháveis e persistidos no inventário.
 - Interface inicial para criar e consumir os dois itens, com bloqueio de crafting/consumo no Creative e validação de materiais/limite de pilha.
-- Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
+- Controles touch para movimentação, pulo, ciclo de câmera em três perspectivas, edição de blocos e seleção da hotbar.
 - Clima integrado à partida: transições automáticas, chuva com partículas, neblina ambiental, variação de iluminação, indicação no HUD, penalidade de movimento em tempestade e persistência no save.
 - Fauna inicial presente no mundo: seis animais voxelizados simples com movimento errante e pontos de surgimento determinísticos, limitados a 24 entidades por plano de spawn.
 - Catálogo de conteúdo inicial: seis espécies de animais, ferramentas, roupas equipáveis, peças de construção, recompensas, tesouros por raridade e definição do Vulcão Rubro.
@@ -50,7 +50,7 @@ A fundação técnica no branch de desenvolvimento inclui:
 - **WASD:** movimentação no desktop.
 - **Espaço:** pular no Survival; subir no Creative.
 - **Shift:** descer no Creative.
-- **V:** alternar câmera.
+- **V:** alternar entre primeira pessoa, terceira pessoa por trás e terceira pessoa de frente (ciclo estilo Minecraft).
 - **Q:** quebrar bloco apontado.
 - **E:** colocar o bloco selecionado na hotbar.
 - **1 / 2 / 3:** selecionar grama, terra ou pedra.
