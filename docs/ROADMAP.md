@@ -31,7 +31,7 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Projeto Godot e cena inicial.
 - [x] Terreno procedural inicial com colisão.
 - [x] Movimento básico e controles touch iniciais.
-- [x] Alternância entre primeira e terceira pessoa (implementação inicial; falta teste em runtime).
+- [x] Ciclo de câmera estilo Minecraft: primeira pessoa → terceira pessoa por trás → terceira pessoa de frente; terceira pessoa usa SpringArm com colisão para reduzir clipping (teste headless adicionado; validação visual ainda pendente).
 - [x] Definir formato versionado de mundo, blocos e chunks (JSON v1, validação antes da carga).
 - [x] Criar estrutura de dados voxel por chunk (16³), IDs iniciais e conversão robusta de coordenadas, com testes headless no CI.
 - [x] Integrar os dados dos chunks à geração de malha por faces expostas e colisão estática por chunk, com testes headless de integração.
