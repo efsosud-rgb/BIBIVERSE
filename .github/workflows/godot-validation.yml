@@ -64,8 +64,6 @@ jobs:
       - name: Run wildlife system tests
         run: godot --headless --path . --script res://tests/test_wildlife_system.gd
 
-      - name: Run wildlife actor tests
-        run: godot --headless --path . --script res://tests/test_wildlife_system.gd
 
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
