@@ -1,27 +1,71 @@
-# BIBIVERSE — Roadmap
+# BIBIVERSE — Roadmap de desenvolvimento
 
-## Direção
-Sandbox voxel original para Android, com exploração, construção e dois modos:
-- **Criativo:** construção livre, sem dano ou consumo de recursos.
-- **Sobrevivência:** coleta, inventário, crafting, fome/vida e criaturas.
+## Visão do produto
+Sandbox voxel original para Android, com apresentação visual realista dentro da linguagem voxel: materiais PBR quando viáveis, iluminação cuidadosa, água, vegetação, clima e ambientes variados. A direção visual não deve comprometer a taxa de quadros em celulares de entrada.
 
-Desenvolvimento com Godot 4 e ferramentas gratuitas. A primeira meta é single-player offline, mantendo uma arquitetura que não bloqueie multiplayer futuro.
+### Escopo confirmado
+- Plataforma principal: Android.
+- Câmera: primeira e terceira pessoa, selecionáveis durante a partida.
+- Modos: Survival e Creative.
+- Multiplayer: arquitetura considerada desde a fundação (identidade de jogador, estado autoritativo, protocolo versionado e sincronização por chunks); protótipo de rede antecipado, sem exigir serviço pago.
+- Ferramentas: Godot 4, GDScript e Blender; ferramentas e assets exclusivamente gratuitos.
+- Sem código, marcas, texturas ou assets proprietários de Minecraft.
 
-## Fases
-- [x] Fundação do projeto Godot e cena inicial.
-- [x] Primeiro terreno voxel procedural com colisão.
-- [x] Controlador 3D básico e botões touch iniciais.
-- [ ] Câmera touch refinada e interface mobile responsiva.
-- [ ] Sistema de blocos: selecionar, remover e posicionar.
-- [ ] Chunks, geração por seed e otimização de malha.
-- [ ] Inventário, hotbar e salvamento de mundo.
-- [ ] Modos Criativo e Sobrevivência.
-- [ ] Biomas, iluminação, água, árvores e recursos.
-- [ ] Criaturas, combate e crafting.
-- [ ] Exportação e testes em dispositivos Android reais.
-- [ ] Multiplayer (fase posterior).
+## Princípios técnicos
+1. **Offline-first:** mundos single-player devem funcionar sem conta ou conexão.
+2. **Autoridade de simulação:** preparar a lógica para servidor autoritativo; clientes enviam intenções, não estado arbitrário do mundo.
+3. **Dados determinísticos:** seed, versão do mundo e alterações de blocos persistidas separadamente da malha renderizada.
+4. **Chunks:** geração, atualização e salvamento por região; nunca reconstruir todo o mundo a cada alteração.
+5. **Mobile-first:** renderizador Compatibility, controles touch, limites de memória e qualidade escalável.
+6. **Qualidade verificável:** cada fase inclui testes automatizados, testes funcionais e validação em Android real quando aplicável.
 
-## Restrições
-- Sem APIs pagas, serviços cloud obrigatórios ou assets comerciais.
-- Priorizar renderização Compatibility para dispositivos móveis.
-- Não utilizar assets, marcas, texturas ou código proprietários de Minecraft.
+## Fases de implementação
+
+### Fase 0 — Fundação e contratos
+- [x] Projeto Godot e cena inicial.
+- [x] Terreno procedural inicial com colisão.
+- [x] Movimento básico e controles touch iniciais.
+- [x] Alternância entre primeira e terceira pessoa (implementação inicial; falta teste em runtime).
+- [ ] Definir formato versionado de mundo, blocos e chunks.
+- [ ] Definir interfaces de simulação desacopladas de rede e renderização.
+
+### Fase 1 — Loop principal de construção
+- [ ] Dados voxel por chunk e catálogo de blocos.
+- [ ] Raycast de seleção, quebrar e posicionar blocos.
+- [ ] Hotbar, seleção de bloco e feedback visual.
+- [ ] Malha por faces visíveis e atualização apenas dos chunks afetados.
+- [ ] Testes: coordenadas, limites, faces, colisão e edição adjacente entre chunks.
+
+### Fase 2 — Jogabilidade e modos
+- [ ] Inventário, coleta e itens empilháveis.
+- [ ] Creative: voo, inventário ilimitado e construção sem custo.
+- [ ] Survival: vida, dano, coleta, crafting e progressão inicial.
+- [ ] Salvamento/carregamento e migração de versão.
+- [ ] Testes de regras dos modos, persistência e recuperação de save.
+
+### Fase 3 — Multiplayer antecipado
+- [ ] Camada de transporte e protocolo com versão.
+- [ ] Sessão LAN local sem serviço externo obrigatório.
+- [ ] Servidor autoritativo para jogadores e alterações de blocos.
+- [ ] Replicação por chunks, entrada/saída de jogadores e reconexão.
+- [ ] Testes de sincronização, conflito de edição, latência simulada e desconexão.
+- [ ] Avaliar hospedagem comunitária gratuita apenas como opção; não depender dela.
+
+### Fase 4 — Mundo e identidade visual
+- [ ] Geração por seed, biomas e estruturas.
+- [ ] Água, vegetação, cavernas, iluminação e ciclo dia/noite.
+- [ ] Materiais e modelos originais gratuitos; pipeline Blender.
+- [ ] Opções gráficas escaláveis e métricas de desempenho.
+
+### Fase 5 — Android e qualidade
+- [ ] Interface touch completa e responsiva.
+- [ ] Otimização de CPU, GPU, memória, bateria e tamanho do pacote.
+- [ ] Exportação Android debug e release.
+- [ ] Testes em dispositivos reais, diferentes proporções e orientação.
+- [ ] Testes de regressão e checklist de publicação.
+
+## Critérios de aceite por entrega
+- Arquivos e commit identificados no GitHub.
+- Testes executados com resultado registrado; testes não executados ficam explicitamente pendentes.
+- Sem dependências pagas ou assets sem licença clara.
+- Nenhum merge automático; PR permanece sujeito à revisão.
