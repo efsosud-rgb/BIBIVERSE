@@ -11,7 +11,13 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - Ferramentas: Godot 4, GDScript e Blender; ferramentas e assets exclusivamente gratuitos.
 - Sem código, marcas, texturas ou assets proprietários de Minecraft.
 
-## Personagem principal\n- **BiBi:** menina aventureira de 5 anos, protagonista jogável.\n- Criar concept art original, modelo 3D, rig e animações no Blender; integrar e validar em primeira e terceira pessoa.\n- Manter proporções infantis, identidade visual consistente e conteúdo apropriado para crianças.\n- Especificação: [CHARACTER_BIBI.md](CHARACTER_BIBI.md).\n\n## Princípios técnicos
+## Personagem principal
+- **BiBi:** menina aventureira de 5 anos, protagonista jogável.
+- Criar concept art original, modelo 3D, rig e animações no Blender; integrar e validar em primeira e terceira pessoa.
+- Manter proporções infantis, identidade visual consistente e conteúdo apropriado para crianças.
+- Especificação: [CHARACTER_BIBI.md](CHARACTER_BIBI.md).
+
+## Princípios técnicos
 1. **Offline-first:** mundos single-player devem funcionar sem conta ou conexão.
 2. **Autoridade de simulação:** preparar a lógica para servidor autoritativo; clientes enviam intenções, não estado arbitrário do mundo.
 3. **Dados determinísticos:** seed, versão do mundo e alterações de blocos persistidas separadamente da malha renderizada.
@@ -27,7 +33,8 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Movimento básico e controles touch iniciais.
 - [x] Alternância entre primeira e terceira pessoa (implementação inicial; falta teste em runtime).
 - [ ] Definir formato versionado de mundo, blocos e chunks.
-- [ ] Definir interfaces de simulação desacopladas de rede e renderização.\n- [ ] Concept art, modelo 3D e animações iniciais da BiBi.
+- [ ] Definir interfaces de simulação desacopladas de rede e renderização.
+- [ ] Concept art, modelo 3D e animações iniciais da BiBi.
 
 ### Fase 1 — Loop principal de construção
 - [ ] Dados voxel por chunk e catálogo de blocos.
