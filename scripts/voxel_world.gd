@@ -80,6 +80,7 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 		return
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var has_vertices := false
 	var chunk: VoxelChunk = chunks[coordinate]
 	for x in range(CHUNK_SIZE):
 		for y in range(CHUNK_SIZE):
@@ -97,6 +98,7 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 					for index in [0, 1, 2, 0, 2, 3]:
 						surface.set_color(color)
 						surface.add_vertex(Vector3(x, y, z) + vertices[index])
+						has_vertices = true
 
 	var mesh_instance: MeshInstance3D
 	if chunk_nodes.has(coordinate):
@@ -111,7 +113,7 @@ func _rebuild_chunk_mesh(coordinate: Vector3i) -> void:
 		add_child(mesh_instance)
 		chunk_nodes[coordinate] = mesh_instance
 
-	if surface.get_vertex_array_length() == 0:
+	if not has_vertices:
 		mesh_instance.mesh = null
 		return
 	surface.generate_normals()
