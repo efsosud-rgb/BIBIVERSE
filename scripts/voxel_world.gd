@@ -47,6 +47,12 @@ func _generate_chunks() -> void:
 						var block_id := VoxelChunk.BlockId.GRASS if y == height - 1 else VoxelChunk.BlockId.DIRT
 						chunk.set_block(Vector3i(local_x, y, local_z), block_id)
 
+func get_surface_height(world_x: int, world_z: int) -> int:
+	for y in range(CHUNK_SIZE - 1, -1, -1):
+		if get_block(Vector3i(world_x, y, world_z)) != VoxelChunk.BlockId.AIR:
+			return y + 1
+	return 0
+
 func get_block(world_position: Vector3i) -> int:
 	var chunk_coordinate := VoxelChunk.world_to_chunk(world_position)
 	if not chunks.has(chunk_coordinate):
