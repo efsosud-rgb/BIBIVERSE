@@ -50,12 +50,12 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Testes headless de coordenadas, limites, colisão, reconstrução e atualização de chunk vizinho; testes visuais de faces ainda pendentes.
 
 ### Fase 2 — Jogabilidade e modos
-- [ ] Inventário, coleta e itens empilháveis.
-- [ ] Creative: voo, inventário ilimitado e construção sem custo.
-- [ ] Survival: vida, dano, coleta, crafting e progressão inicial.
-- [x] Salvamento/carregamento local de mundo em JSON versionado (v1).
+- [x] Inventário inicial, coleta de blocos, pilhas de até 99 e consumo ao construir em Survival.
+- [ ] Creative: voo e inventário visual completo (colocação ilimitada já implementada).
+- [ ] Survival: vida, dano, crafting e progressão (coleta e custo de construção já implementados).
+- [x] Salvamento/carregamento local versionado de mundo, inventário e modo em JSON v1.
 - [ ] Migração entre versões de save e recuperação de arquivos corrompidos.
-- [ ] Testes de regras dos modos, persistência e recuperação de save.
+- [x] Testes headless de inventário, regras de modo e persistência no CI.
 
 ### Fase 3 — Multiplayer antecipado
 - [ ] Camada de transporte e protocolo com versão.
