@@ -45,9 +45,10 @@ A fundação técnica no branch de desenvolvimento inclui:
 - **Q:** quebrar bloco apontado.
 - **E:** colocar o bloco selecionado na hotbar.
 - **1 / 2 / 3:** selecionar grama, terra ou pedra.
-- **F5 / F9:** salvar / carregar o mundo local.
+- **F5 / F9:** salvar / carregar mundo, inventário e modo.
+- **M:** alternar Survival / Creative.
 - **Botão direito + movimento do mouse:** olhar ao redor.
-- **Tela touch:** controles direcionais, pulo, câmera, quebrar, colocar, hotbar e botões de salvar/carregar.
+- **Tela touch:** controles direcionais, pulo, câmera, quebrar, colocar, hotbar, modo e botões de salvar/carregar.
 
 ## Roadmap e validação
 Consulte [docs/ROADMAP.md](docs/ROADMAP.md). Cada fase deve registrar implementação, testes executados, evidências e pendências. Não declarar builds ou testes Android sem execução real.
