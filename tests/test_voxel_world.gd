@@ -33,9 +33,10 @@ func _initialize() -> void:
 
 	var persisted_position := Vector3i(4, 2, 4)
 	var persisted_block := world.get_block(persisted_position)
-	var snapshot := world.serialize_world()
+	var snapshot := world.serialize_world({"mode": 0})
 	_check(snapshot.get("format", "") == "bibiverse_world", "save data declares the BIBIVERSE format")
 	_check(int(snapshot.get("version", 0)) == 1, "save data has a version number")
+	_check(int(snapshot.get("metadata", {}).get("mode", -1)) == 0, "save data includes game metadata")
 	_check(world.set_block(persisted_position, VoxelChunkScript.BlockId.AIR), "test can modify a persisted block")
 	_check(world.load_world_data(snapshot), "valid in-memory world data loads")
 	_check(world.get_block(persisted_position) == persisted_block, "loading restores edited block data")
@@ -47,10 +48,11 @@ func _initialize() -> void:
 	_check(world.get_block(persisted_position) == block_before_invalid_load, "rejected save leaves current world unchanged")
 
 	var save_path := "user://test_bibiverse_world.json"
-	_check(world.save_world(save_path), "world can be saved to a local file")
+	_check(world.save_world(save_path, {"mode": 1}), "world can be saved to a local file")
 	_check(world.set_block(persisted_position, VoxelChunkScript.BlockId.AIR), "world can be changed after saving")
 	_check(world.load_world(save_path), "world can be loaded from the local file")
 	_check(world.get_block(persisted_position) == persisted_block, "file load restores the saved block")
+	_check(int(world.last_loaded_metadata.get("mode", -1)) == 1, "file load restores game metadata")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 
 	print("VOXEL_WORLD_TESTS: %d checks, %d failures" % [checks, failures])
