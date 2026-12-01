@@ -34,7 +34,8 @@ Sandbox voxel original para Android, com apresentação visual realista dentro d
 - [x] Alternância entre primeira e terceira pessoa (implementação inicial; falta teste em runtime).
 - [ ] Definir formato versionado de mundo, blocos e chunks.
 - [x] Criar estrutura de dados voxel por chunk (16³), IDs iniciais e conversão robusta de coordenadas, com testes headless no CI.
-- [ ] Integrar os dados dos chunks à geração de malha e colisão.
+- [x] Integrar os dados dos chunks à geração de malha por faces expostas e colisão estática por chunk, com testes headless de integração.
+- [ ] Implementar raycast para seleção de blocos e ações de quebrar/posicionar.
 - [ ] Definir interfaces de simulação desacopladas de rede e renderização.
 - [ ] Concept art, modelo 3D e animações iniciais da BiBi.
 
