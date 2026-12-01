@@ -29,10 +29,12 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Salvamento/carregamento local em JSON versionado, com validação antes de substituir o mundo.
 - Atributos iniciais de vida e fome, dano por inanição e estado persistido; API de dano preparada para futuras ameaças.
 - Voo vertical no Creative com comandos de subida e descida.
+- Crafting inicial: cataplasma (3 blocos de grama) para recuperar vida e ração de trilha (2 gramas + 1 terra) para recuperar fome; itens empilháveis e persistidos no inventário.
+- Interface inicial para criar e consumir os dois itens, com bloqueio de crafting/consumo no Creative e validação de materiais/limite de pilha.
 - Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
 - CI headless Godot 4.7.2: importação, 6 suítes automatizadas e smoke test aprovados — **82 verificações, 0 falhas** (execução #82).
 
-**Ainda não é uma versão jogável completa.** Crafting, fontes de dano e cura, progressão, inventário visual completo, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
+**Ainda não é uma versão jogável completa.** Fontes de dano no mundo, coleta de ingredientes por recursos naturais, crafting expandido, progressão, inventário visual completo, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
