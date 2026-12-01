@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	next_position.x = clampf(next_position.x, 1.0, 22.0)
 	next_position.z = clampf(next_position.z, 1.0, 22.0)
 	if is_instance_valid(world) and world.has_method("get_surface_height"):
-		next_position.y = float(world.get_surface_height(floori(next_position.x), floori(next_position.z))) + 0.05
+		next_position.y = float(world.call("get_surface_height", floori(next_position.x), floori(next_position.z))) + 0.05
 	global_position = next_position
 	if direction.length_squared() > 0.001:
 		rotation.y = atan2(direction.x, direction.z)
@@ -48,7 +48,7 @@ func _build_visual() -> void:
 	body_mesh.height = body_mesh.radius * 1.8
 	body.mesh = body_mesh
 	var body_material := StandardMaterial3D.new()
-	body_material.albedo_color = colors.get(species_id, Color.SANDY_BROWN)
+	body_material.albedo_color = colors.get(species_id, Color(0.76, 0.62, 0.42))
 	body.mesh.material = body_material
 	body.position.y = 0.38
 	add_child(body)
