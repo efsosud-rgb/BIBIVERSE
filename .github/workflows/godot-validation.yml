@@ -52,6 +52,9 @@ jobs:
       - name: Run player vitals tests
         run: godot --headless --path . --script res://tests/test_player_vitals.gd
 
+      - name: Run crafting system tests
+        run: godot --headless --path . --script res://tests/test_crafting_system.gd
+
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
 
