@@ -50,7 +50,7 @@ A fundação técnica no branch de desenvolvimento inclui:
 - **WASD:** movimentação no desktop.
 - **Espaço:** pular no Survival; subir no Creative.
 - **Shift:** descer no Creative.
-- **V:** alternar entre primeira pessoa, terceira pessoa por trás e terceira pessoa de frente (ciclo estilo Minecraft).
+- **F5 ou V:** alternar entre primeira pessoa, terceira pessoa por trás e terceira pessoa de frente (ciclo estilo Minecraft).
 - **Q:** quebrar bloco apontado.
 - **E:** colocar o bloco selecionado na hotbar.
 - **1 / 2 / 3:** selecionar grama, terra ou pedra.
