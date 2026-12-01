@@ -6,6 +6,7 @@ const BlockCatalog = preload("res://scripts/block_catalog.gd")
 const PlayerInventory = preload("res://scripts/player_inventory.gd")
 const GameRules = preload("res://scripts/game_rules.gd")
 const PlayerVitals = preload("res://scripts/player_vitals.gd")
+const CraftingSystem = preload("res://scripts/crafting_system.gd")
 const SAVE_PATH := "user://worlds/slot_1.json"
 
 var world: VoxelWorld
@@ -89,6 +90,39 @@ func feed_player(amount: int) -> void:
 	vitals.consume_food(amount)
 	_update_hud()
 
+func craft_recipe(recipe_id: String) -> bool:
+	if game_rules.is_creative() or not CraftingSystem.craft(recipe_id, inventory):
+		_set_status("Materiais insuficientes ou crafting indisponível")
+		return false
+	_set_status("Item criado: " + str(CraftingSystem.recipe(recipe_id).get("name", recipe_id)))
+	_update_hud()
+	return true
+
+func use_item(item_id: String) -> bool:
+	if game_rules.is_creative() or inventory.item_count(item_id) < 1:
+		_set_status("Item indisponível neste modo")
+		return false
+	var definition := CraftingSystem.recipe(item_id)
+	if definition.is_empty():
+		return false
+	var effect := str(definition.get("effect", ""))
+	if effect == "heal":
+		if vitals.health >= PlayerVitals.MAX_HEALTH:
+			_set_status("Vida já está cheia")
+			return false
+		vitals.heal(int(definition.get("amount", 0)))
+	elif effect == "food":
+		if vitals.hunger >= PlayerVitals.MAX_HUNGER:
+			_set_status("Fome já está saciada")
+			return false
+		vitals.consume_food(int(definition.get("amount", 0)))
+	else:
+		return false
+	inventory.remove_item(item_id)
+	_set_status("Usado: " + str(definition.get("name", item_id)))
+	_update_hud()
+	return true
+
 func _game_metadata() -> Dictionary:
 	return {
 		"inventory": inventory.serialize(),
@@ -128,7 +162,7 @@ func _update_hud() -> void:
 		hotbar_buttons[index].text = selected_prefix + BlockCatalog.display_name(block_id) + "\n" + amount
 		hotbar_buttons[index].modulate = Color(1.0, 0.9, 0.55, 1.0) if block_id == selected_block_id else Color(1, 1, 1, 0.82)
 	if status_label:
-		status_label.text = "Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  BiBi" % [vitals.health, vitals.hunger]
+		status_label.text = "Modo: " + game_rules.display_name() + "  |  Vida: %d/20  |  Fome: %d/20  |  Cataplasma: %d  |  Ração: %d" % [vitals.health, vitals.hunger, inventory.item_count("healing_poultice"), inventory.item_count("trail_ration")]
 		if not vitals.is_alive():
 			status_label.text += "  |  SEM VIDA"
 
@@ -210,6 +244,7 @@ func _create_save_controls(parent: Control) -> void:
 	status_label.position = Vector2(18, 18)
 	status_label.text = "BIBIVERSE"
 	parent.add_child(status_label)
+	_create_crafting_controls(parent)
 
 func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> void:
 	var button := Button.new()
@@ -225,3 +260,36 @@ func _add_touch_button(parent: Control, caption: String, action: String, offset:
 	button.button_down.connect(func(): Input.action_press(action))
 	button.button_up.connect(func(): Input.action_release(action))
 	parent.add_child(button)
+
+func _create_crafting_controls(parent: Control) -> void:
+	var poultice_button := Button.new()
+	poultice_button.text = "CRIAR CATAPLASMA (3 GRAMA)"
+	poultice_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	poultice_button.position = Vector2(-330, 72)
+	poultice_button.custom_minimum_size = Vector2(210, 42)
+	poultice_button.pressed.connect(craft_recipe.bind("healing_poultice"))
+	parent.add_child(poultice_button)
+
+	var ration_button := Button.new()
+	ration_button.text = "CRIAR RAÇÃO (2 GRAMA + TERRA)"
+	ration_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	ration_button.position = Vector2(-330, 120)
+	ration_button.custom_minimum_size = Vector2(210, 42)
+	ration_button.pressed.connect(craft_recipe.bind("trail_ration"))
+	parent.add_child(ration_button)
+
+	var use_poultice_button := Button.new()
+	use_poultice_button.text = "USAR CATAPLASMA"
+	use_poultice_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	use_poultice_button.position = Vector2(-330, 168)
+	use_poultice_button.custom_minimum_size = Vector2(210, 42)
+	use_poultice_button.pressed.connect(use_item.bind("healing_poultice"))
+	parent.add_child(use_poultice_button)
+
+	var use_ration_button := Button.new()
+	use_ration_button.text = "COMER RAÇÃO"
+	use_ration_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	use_ration_button.position = Vector2(-330, 216)
+	use_ration_button.custom_minimum_size = Vector2(210, 42)
+	use_ration_button.pressed.connect(use_item.bind("trail_ration"))
+	parent.add_child(use_ration_button)
