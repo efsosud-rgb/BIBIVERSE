@@ -24,6 +24,7 @@ var player_controller: PlayerController
 var selected_block_id := VoxelChunk.BlockId.STONE
 var hotbar_buttons: Array[Button] = []
 var status_label: Label
+var lava_damage_elapsed := 0.0
 
 func _ready() -> void:
 	_setup_environment()
@@ -54,6 +55,7 @@ func _process(delta: float) -> void:
 		rain_particles.global_position = player_controller.global_position + Vector3(0.0, 8.0, 0.0)
 	if not game_rules.is_creative() and vitals.is_alive():
 		vitals.advance_survival(delta)
+		_check_lava_contact(delta)
 		_update_hud()
 	if Input.is_action_just_pressed("save_world"):
 		_save_world()
@@ -95,6 +97,19 @@ func _toggle_game_mode() -> void:
 	if is_instance_valid(player_controller):
 		player_controller.set_creative_mode(game_rules.is_creative())
 	_update_hud()
+
+func _check_lava_contact(delta: float) -> void:
+	if not is_instance_valid(player_controller) or not is_instance_valid(world):
+		return
+	var feet := Vector3i(floori(player_controller.global_position.x), floori(player_controller.global_position.y - 0.8), floori(player_controller.global_position.z))
+	if not world.is_lava_at(feet):
+		lava_damage_elapsed = 0.0
+		return
+	lava_damage_elapsed += delta
+	if lava_damage_elapsed >= 1.0:
+		lava_damage_elapsed = 0.0
+		vitals.take_damage(3)
+		_set_status("Lava! Afaste-se para não se queimar")
 
 func apply_player_damage(amount: int) -> void:
 	if not game_rules.is_creative():
