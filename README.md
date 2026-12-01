@@ -2,7 +2,7 @@
 
 **Sandbox voxel original para Android**, com exploração, construção e sobrevivência.
 
-BIBIVERSE busca uma apresentação visual realista dentro da estética voxel, com os modos **Survival** e **Creative**, câmera em **primeira e terceira pessoa** e arquitetura preparada para **multiplayer desde as primeiras fases**.
+A protagonista é **BiBi, uma menina aventureira de 5 anos**. BIBIVERSE busca uma apresentação visual realista dentro da estética voxel, com os modos **Survival** e **Creative**, câmera em **primeira e terceira pessoa** e arquitetura preparada para **multiplayer desde as primeiras fases**.
 
 O projeto utiliza exclusivamente ferramentas e recursos gratuitos. Não utiliza código, marcas ou assets proprietários de Minecraft.
 
@@ -14,7 +14,7 @@ O projeto utiliza exclusivamente ferramentas e recursos gratuitos. Não utiliza 
 - **Tecnologia:** Godot 4, GDScript e Blender.
 - **Renderização:** Compatibility como base mobile, com qualidade escalável.
 
-## Estado atual
+## Personagem principal\n\nBiBi é a protagonista jogável: uma pequena aventureira curiosa, corajosa e criativa. Sua direção de personagem, equipamento, animações e critérios de integração estão documentados em [docs/CHARACTER_BIBI.md](docs/CHARACTER_BIBI.md).\n\n## Estado atual
 A fundação técnica no branch de desenvolvimento inclui:
 - Projeto Godot 4 com renderizador Compatibility.
 - Terreno voxel procedural inicial de 24 × 24 colunas.
