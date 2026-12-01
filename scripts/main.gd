@@ -2,24 +2,61 @@ extends Node3D
 
 const VoxelWorld = preload("res://scripts/voxel_world.gd")
 const PlayerController = preload("res://scripts/player_controller.gd")
+const BlockCatalog = preload("res://scripts/block_catalog.gd")
+
+var world: VoxelWorld
+var selected_block_id := VoxelChunk.BlockId.STONE
+var hotbar_buttons: Array[Button] = []
+var status_label: Label
 
 func _ready() -> void:
 	_setup_environment()
-	var world = VoxelWorld.new()
+	world = VoxelWorld.new()
 	world.name = "VoxelWorld"
 	add_child(world)
 	var player = PlayerController.new()
 	player.name = "Player"
 	player.position = Vector3(8.0, 12.0, 8.0)
 	player.block_interaction_requested.connect(_on_block_interaction_requested.bind(world))
+	player.hotbar_slot_requested.connect(_select_hotbar_slot)
 	add_child(player)
 	_create_mobile_controls()
+	_select_hotbar_slot(2)
 
-func _on_block_interaction_requested(world_position: Vector3i, place_block: bool, world: VoxelWorld) -> void:
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("save_world"):
+		_save_world()
+	if Input.is_action_just_pressed("load_world"):
+		_load_world()
+
+func _on_block_interaction_requested(world_position: Vector3i, place_block: bool, target_world: VoxelWorld) -> void:
 	if place_block:
-		world.set_block(world_position, VoxelChunk.BlockId.STONE)
+		if BlockCatalog.is_placeable(selected_block_id):
+			target_world.set_block(world_position, selected_block_id)
 	else:
-		world.set_block(world_position, VoxelChunk.BlockId.AIR)
+		target_world.set_block(world_position, VoxelChunk.BlockId.AIR)
+
+func _select_hotbar_slot(slot_index: int) -> void:
+	var block_ids := BlockCatalog.hotbar_block_ids()
+	if slot_index < 0 or slot_index >= block_ids.size():
+		return
+	selected_block_id = block_ids[slot_index]
+	for index in range(hotbar_buttons.size()):
+		var button := hotbar_buttons[index]
+		button.text = ("▶ " if index == slot_index else "") + BlockCatalog.display_name(block_ids[index])
+		button.modulate = Color(1.0, 0.9, 0.55, 1.0) if index == slot_index else Color(1, 1, 1, 0.82)
+
+func _save_world() -> void:
+	var saved := world.save_world()
+	_set_status("Mundo salvo" if saved else "Falha ao salvar")
+
+func _load_world() -> void:
+	var loaded := world.load_world()
+	_set_status("Mundo carregado" if loaded else "Save não encontrado ou inválido")
+
+func _set_status(message: String) -> void:
+	if status_label:
+		status_label.text = message
 
 func _setup_environment() -> void:
 	var sun := DirectionalLight3D.new()
@@ -52,6 +89,47 @@ func _create_mobile_controls() -> void:
 	_add_touch_button(panel, "CÂMERA", "toggle_camera", Vector2(-132, -190), true)
 	_add_touch_button(panel, "QUEBRAR", "break_block", Vector2(-132, -268), true)
 	_add_touch_button(panel, "COLOCAR", "place_block", Vector2(-132, -346), true)
+	_create_hotbar(panel)
+	_create_save_controls(panel)
+
+func _create_hotbar(parent: Control) -> void:
+	var container := HBoxContainer.new()
+	container.name = "Hotbar"
+	container.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	container.position = Vector2(-174, -82)
+	container.mouse_filter = Control.MOUSE_FILTER_STOP
+	container.add_theme_constant_override("separation", 6)
+	parent.add_child(container)
+	var block_ids := BlockCatalog.hotbar_block_ids()
+	for index in range(block_ids.size()):
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(108, 54)
+		button.pressed.connect(_select_hotbar_slot.bind(index))
+		container.add_child(button)
+		hotbar_buttons.append(button)
+
+func _create_save_controls(parent: Control) -> void:
+	var save_button := Button.new()
+	save_button.text = "SALVAR"
+	save_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	save_button.position = Vector2(-220, 18)
+	save_button.custom_minimum_size = Vector2(96, 44)
+	save_button.pressed.connect(_save_world)
+	parent.add_child(save_button)
+
+	var load_button := Button.new()
+	load_button.text = "CARREGAR"
+	load_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	load_button.position = Vector2(-116, 18)
+	load_button.custom_minimum_size = Vector2(104, 44)
+	load_button.pressed.connect(_load_world)
+	parent.add_child(load_button)
+
+	status_label = Label.new()
+	status_label.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	status_label.position = Vector2(18, 18)
+	status_label.text = "BIBIVERSE"
+	parent.add_child(status_label)
 
 func _add_touch_button(parent: Control, caption: String, action: String, offset: Vector2, right_side := false) -> void:
 	var button := Button.new()
