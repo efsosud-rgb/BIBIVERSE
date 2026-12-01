@@ -7,13 +7,15 @@ const BLOCK_IDS := [1, 2, 3]
 
 var counts: Dictionary = {1: 0, 2: 0, 3: 0}
 
-func add_block(block_id: int, amount: int = 1) -> bool:
+func can_add_block(block_id: int, amount: int = 1) -> bool:
 	if not BlockCatalog.is_placeable(block_id) or amount <= 0:
 		return false
-	var current := int(counts.get(block_id, 0))
-	if current + amount > STACK_LIMIT:
+	return int(counts.get(block_id, 0)) + amount <= STACK_LIMIT
+
+func add_block(block_id: int, amount: int = 1) -> bool:
+	if not can_add_block(block_id, amount):
 		return false
-	counts[block_id] = current + amount
+	counts[block_id] = int(counts.get(block_id, 0)) + amount
 	return true
 
 func remove_block(block_id: int, amount: int = 1) -> bool:
