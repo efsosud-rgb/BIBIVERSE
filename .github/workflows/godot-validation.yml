@@ -49,6 +49,9 @@ jobs:
       - name: Run game mode rules tests
         run: godot --headless --path . --script res://tests/test_game_rules.gd
 
+      - name: Run player vitals tests
+        run: godot --headless --path . --script res://tests/test_player_vitals.gd
+
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
 
