@@ -55,6 +55,12 @@ jobs:
       - name: Run crafting system tests
         run: godot --headless --path . --script res://tests/test_crafting_system.gd
 
+      - name: Run climate system tests
+        run: godot --headless --path . --script res://tests/test_climate_system.gd
+
+      - name: Run world content catalog tests
+        run: godot --headless --path . --script res://tests/test_world_content_catalog.gd
+
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
 
