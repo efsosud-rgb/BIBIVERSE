@@ -32,9 +32,11 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Crafting inicial: cataplasma (3 blocos de grama) para recuperar vida e ração de trilha (2 gramas + 1 terra) para recuperar fome; itens empilháveis e persistidos no inventário.
 - Interface inicial para criar e consumir os dois itens, com bloqueio de crafting/consumo no Creative e validação de materiais/limite de pilha.
 - Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
-- CI headless Godot 4.7.2: importação, 6 suítes automatizadas e smoke test aprovados — **82 verificações, 0 falhas** (execução #82).
+- Fundação de expansão de conteúdo: sistema de clima determinístico (sol, chuva, tempestade, neblina e onda de calor), com serialização validável.
+- Catálogo de conteúdo inicial: seis espécies de animais, ferramentas, roupas equipáveis, peças de construção, recompensas, tesouros por raridade e definição do Vulcão Rubro.
+- Testes headless para clima e catálogo adicionados ao workflow; a execução CI desta atualização está pendente.
 
-**Ainda não é uma versão jogável completa.** Fontes de dano no mundo, coleta de ingredientes por recursos naturais, crafting expandido, progressão, inventário visual completo, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
+**Ainda não é uma versão jogável completa.** Os novos sistemas de clima e conteúdo são, por enquanto, fundações de lógica/dados: ainda faltam integração visual e efeitos no mundo, erupções e lava funcionais, IA e modelos de animais, ferramentas com durabilidade, roupas equipáveis na BiBi, construção avançada, recompensas acionadas por objetivos e tesouros gerados/exploráveis. Também faltam coleta de recursos naturais, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android.
 
 ## Executar
 1. Instale gratuitamente o Godot Engine 4.x: https://godotengine.org/download/
