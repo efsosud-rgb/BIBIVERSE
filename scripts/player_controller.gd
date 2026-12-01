@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name PlayerController
 
-signal camera_mode_changed(third_person: bool)
+signal camera_mode_changed(camera_mode: int)
 signal block_interaction_requested(world_position: Vector3i, place_block: bool)
 signal hotbar_slot_requested(slot_index: int)
 signal game_mode_toggle_requested
@@ -11,16 +11,20 @@ const FLY_SPEED := 5.5
 const JUMP_VELOCITY := 5.0
 const LOOK_SENSITIVITY := 0.003
 const THIRD_PERSON_DISTANCE := 4.5
+const CAMERA_FIRST_PERSON := 0
+const CAMERA_THIRD_PERSON_BACK := 1
+const CAMERA_THIRD_PERSON_FRONT := 2
 const PLACE_BLOCK_ID := VoxelChunk.BlockId.STONE
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera: Camera3D
 var camera_pivot: Node3D
+var camera_arm: SpringArm3D
+var camera_mode := CAMERA_FIRST_PERSON
 var block_raycast: RayCast3D
 var selection_marker: MeshInstance3D
 var selected_block_position := Vector3i.ZERO
 var has_block_target := false
-var third_person := false
 var creative_mode := false
 var weather_multiplier := 1.0
 
@@ -38,11 +42,18 @@ func _ready() -> void:
 	camera_pivot.position.y = 1.55
 	add_child(camera_pivot)
 
+	camera_arm = SpringArm3D.new()
+	camera_arm.name = "CameraCollisionArm"
+	camera_arm.spring_length = 0.0
+	camera_arm.margin = 0.2
+	camera_arm.collision_mask = 1
+	camera_pivot.add_child(camera_arm)
+
 	camera = Camera3D.new()
 	camera.name = "PlayerCamera"
 	camera.current = true
-	camera_pivot.add_child(camera)
-	_set_camera_mode(false)
+	camera_arm.add_child(camera)
+	_set_camera_mode(CAMERA_FIRST_PERSON)
 
 	block_raycast = RayCast3D.new()
 	block_raycast.name = "BlockRaycast"
@@ -82,7 +93,7 @@ func _physics_process(delta: float) -> void:
 func _process(_delta: float) -> void:
 	_update_block_target()
 	if Input.is_action_just_pressed("toggle_camera"):
-		_set_camera_mode(not third_person)
+		cycle_camera_mode()
 	if Input.is_action_just_pressed("break_block"):
 		_perform_block_action(false)
 	if Input.is_action_just_pressed("place_block"):
@@ -134,11 +145,34 @@ func _perform_block_action(place_block: bool) -> void:
 		target = Vector3i((block_raycast.get_collision_point() + normal * 0.01).floor())
 	block_interaction_requested.emit(target, place_block)
 
-func _set_camera_mode(use_third_person: bool) -> void:
-	third_person = use_third_person
-	camera.position = Vector3(0.0, 0.0, THIRD_PERSON_DISTANCE if third_person else 0.0)
+func cycle_camera_mode() -> int:
+	_set_camera_mode((camera_mode + 1) % 3)
+	return camera_mode
+
+func set_camera_mode(mode: int) -> bool:
+	if mode < CAMERA_FIRST_PERSON or mode > CAMERA_THIRD_PERSON_FRONT:
+		return false
+	_set_camera_mode(mode)
+	return true
+
+func camera_mode_name() -> String:
+	match camera_mode:
+		CAMERA_FIRST_PERSON:
+			return "Primeira pessoa"
+		CAMERA_THIRD_PERSON_BACK:
+			return "Terceira pessoa — atrás"
+		CAMERA_THIRD_PERSON_FRONT:
+			return "Terceira pessoa — frente"
+	return "Câmera desconhecida"
+
+func _set_camera_mode(mode: int) -> void:
+	camera_mode = mode
+	camera_arm.spring_length = 0.0 if mode == CAMERA_FIRST_PERSON else THIRD_PERSON_DISTANCE
+	camera.rotation = Vector3.ZERO
+	if mode == CAMERA_THIRD_PERSON_FRONT:
+		camera.rotation.y = PI
 	camera.near = 0.05
-	camera_mode_changed.emit(third_person)
+	camera_mode_changed.emit(camera_mode)
 
 func _rotate_view(relative: Vector2) -> void:
 	rotate_y(-relative.x * LOOK_SENSITIVITY)
