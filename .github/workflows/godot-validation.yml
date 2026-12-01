@@ -40,6 +40,9 @@ jobs:
       - name: Run voxel chunk unit tests
         run: godot --headless --path . --script res://tests/test_voxel_chunk.gd
 
+      - name: Run voxel world integration tests
+        run: godot --headless --path . --script res://tests/test_voxel_world.gd
+
       - name: Run headless startup smoke test
         run: |
           set -o pipefail
