@@ -30,7 +30,7 @@ A fundação técnica no branch de desenvolvimento inclui:
 - Atributos iniciais de vida e fome, dano por inanição e estado persistido; API de dano preparada para futuras ameaças.
 - Voo vertical no Creative com comandos de subida e descida.
 - Controles touch para movimentação, pulo, câmera, edição de blocos e seleção da hotbar.
-- CI headless Godot 4.7.2: importação e smoke test aprovados; 13 testes de chunks, 8 de catálogo e 26 de integração/persistência, todos sem falhas (execução #46).
+- CI headless Godot 4.7.2: importação, 6 suítes automatizadas e smoke test aprovados — **82 verificações, 0 falhas** (execução #82).
 
 **Ainda não é uma versão jogável completa.** Crafting, fontes de dano e cura, progressão, inventário visual completo, multiplayer funcional, modelo 3D da BiBi e exportação/testes Android continuam pendentes.
 
