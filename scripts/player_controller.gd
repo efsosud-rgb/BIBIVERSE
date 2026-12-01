@@ -4,6 +4,7 @@ class_name PlayerController
 signal camera_mode_changed(third_person: bool)
 signal block_interaction_requested(world_position: Vector3i, place_block: bool)
 signal hotbar_slot_requested(slot_index: int)
+signal game_mode_toggle_requested
 
 const MOVE_SPEED := 5.5
 const JUMP_VELOCITY := 5.0
@@ -72,6 +73,8 @@ func _process(_delta: float) -> void:
 		_perform_block_action(false)
 	if Input.is_action_just_pressed("place_block"):
 		_perform_block_action(true)
+	if Input.is_action_just_pressed("toggle_game_mode"):
+		game_mode_toggle_requested.emit()
 	for slot_index in range(3):
 		if Input.is_action_just_pressed("hotbar_slot_%d" % (slot_index + 1)):
 			hotbar_slot_requested.emit(slot_index)
