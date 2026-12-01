@@ -65,15 +65,15 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	_update_block_target()
+	if Input.is_action_just_pressed("toggle_camera"):
+		_set_camera_mode(not third_person)
+	if Input.is_action_just_pressed("break_block"):
+		_perform_block_action(false)
+	if Input.is_action_just_pressed("place_block"):
+		_perform_block_action(true)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_camera"):
-		_set_camera_mode(not third_person)
-	elif event.is_action_pressed("break_block"):
-		_perform_block_action(false)
-	elif event.is_action_pressed("place_block"):
-		_perform_block_action(true)
-	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		_rotate_view(event.relative)
 	elif event is InputEventScreenDrag:
 		_rotate_view(event.relative)
