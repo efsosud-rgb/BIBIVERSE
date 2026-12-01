@@ -68,6 +68,9 @@ jobs:
       - name: Run voxel world integration tests
         run: godot --headless --path . --script res://tests/test_voxel_world.gd
 
+      - name: Run volcano region tests
+        run: godot --headless --path . --script res://tests/test_volcano_region.gd
+
       - name: Run headless startup smoke test
         run: |
           set -o pipefail
